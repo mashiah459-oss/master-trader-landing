@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מטרות לא נועדו שנגיע אליהן · מדריך להצבת מטרות · מתן משיח</title>
-<meta name="description" content="מדריך קצר של מתן משיח: איך להציב מטרה, להפוך אותה לפעולות ביומן, ולדעת שאתה בדרך הנכונה. שלושה חלקים, ובכל אחד פעולה אחת לעשות עוד היום.">
+<meta name="description" content="מדריך קצר של מתן משיח: איך להציב מטרה, להפוך אותה לפעולות ביומן, ולדעת שאתה בדרך הנכונה. קוראים אותו עם מחברת ועט ביד.">
 <meta property="og:title" content="מטרות לא נועדו שנגיע אליהן · מתן משיח">
 <meta property="og:description" content="איך להציב מטרה, להפוך אותה לפעולות, ולדעת שאתה בדרך הנכונה. מדריך קצר של מתן משיח.">
 <meta property="og:site_name" content="MasterTrader">
@@ -63,18 +63,54 @@
   .intro{color:var(--soft);font-size:clamp(18px,4.4vw,20px);margin-bottom:8px}
 
   .point{margin-top:30px}
-  h3{display:grid;grid-template-columns:34px 1fr;align-items:baseline;
+  .point h3{display:grid;grid-template-columns:34px 1fr;align-items:baseline;
      font-size:clamp(20px,5vw,23px);font-weight:800;line-height:1.3;margin-bottom:10px}
-  h3 .mono{color:var(--accent-bright);font-size:15px}
+  .point h3 .mono{color:var(--accent-bright);font-size:15px}
   .point p{padding-inline-start:34px}
   .punch{font-weight:800;color:#fff}
   .example{color:var(--soft)}
 
-  .action{margin-top:34px;padding:20px 20px 18px;background:var(--panel);
-          border:1px solid var(--line-strong);border-radius:12px}
-  .action .label{display:block;font-weight:800;font-size:13px;letter-spacing:.1em;
-                 color:var(--accent-bright);margin-bottom:8px}
-  .action p{margin:0;font-weight:500;color:#fff;font-size:clamp(17px,4.2vw,19px);line-height:1.6}
+  /* A notebook sheet: the one light surface on the page, so "write" reads before the words do */
+  .sheet{--paper:#f5f6f4;--pen:#14161b;--pen-soft:#4a505c;--rule:#c9d1de;
+         position:relative;margin:34px 0 10px;padding:22px 58px 22px 20px;
+         background:var(--paper);color:var(--pen);border-radius:6px;scroll-margin-top:18px}
+  .sheet::before{content:"";position:absolute;top:0;bottom:0;right:40px;width:1.5px;background:rgba(228,50,42,.55)}
+  .now{display:block;font-weight:800;font-size:14px;color:#b8231c;margin-bottom:4px}
+  .sheet h3{font-size:clamp(23px,6vw,28px);font-weight:900;line-height:1.2;margin-bottom:8px}
+  .sheet p{margin:0 0 4px;color:var(--pen-soft);font-weight:500;font-size:17px;line-height:1.5}
+  .sheet .after{margin:16px 0 0;color:var(--pen);font-weight:700}
+  .lines{list-style:none;margin-top:12px}
+  .lines li{display:flex;align-items:flex-end;min-height:44px;padding:9px 0 4px;
+            border-bottom:1px solid var(--rule);font-weight:700;font-size:17px;line-height:1.35}
+  .grid{width:100%;margin-top:14px;border-collapse:collapse;table-layout:fixed;font-size:15px}
+  .grid th,.grid td{height:42px;padding:4px 6px;border:1px solid var(--rule);font-weight:700;text-align:center}
+  .grid thead th{height:34px;color:var(--pen-soft)}
+  .slots thead th:first-child{width:56%}
+  .slots tbody th{text-align:right}
+  .weeks thead th:first-child{width:28%}
+  .wrote{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:20px;padding:0 22px;
+         border:2px solid var(--pen);border-radius:9px;background:transparent;color:var(--pen);
+         font:inherit;font-weight:800;font-size:17px;cursor:pointer;transition:background .15s,color .15s}
+  .wrote::before{content:"";width:18px;height:18px;border:2px solid currentColor;border-radius:4px}
+  .wrote[aria-pressed=true]{background:var(--pen);color:#fff}
+  .wrote[aria-pressed=true]::before{content:"✓";border:0;font-size:18px;line-height:18px;text-align:center}
+  .sheet :focus-visible{outline-color:var(--pen)}
+  .timer{display:flex;align-items:center;gap:16px;margin:12px 0 4px}
+  .timer-btn{min-height:46px;padding:0 18px;border:0;border-radius:9px;background:var(--pen);color:#fff;
+             font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+  .timer-left{font-size:24px;color:var(--pen)}
+  .sheet .timer-msg{color:#b8231c;font-weight:800}
+
+  .recap{margin-top:40px}
+  .recap h3{font-size:clamp(20px,5vw,23px);font-weight:800;line-height:1.3}
+  .recap .count{margin:4px 0 12px;color:var(--soft);font-size:16px}
+  .recap ol{list-style:none;border-top:1px solid var(--line)}
+  .recap li{position:relative;border-bottom:1px solid var(--line)}
+  .recap a{display:block;padding:11px 34px 11px 0;text-decoration:none;font-weight:700;font-size:17px;color:var(--soft)}
+  .recap li::before{content:"";position:absolute;right:0;top:18px;width:16px;height:16px;
+                    border:2px solid var(--dim);border-radius:4px}
+  .recap li.on a{color:#fff}
+  .recap li.on::before{content:"✓";border:0;top:12px;color:var(--accent-bright);font-weight:800;font-size:19px;line-height:1.5}
 
   .principle{margin:30px 0 6px;padding:26px 0;text-align:center;
              border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -132,7 +168,7 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
 <header>
   <div class="wrap">
     <div class="brand mono" dir="ltr">MASTER<b>TRADER</b></div>
-    <div class="eyebrow">מדריך חינמי</div>
+    <div class="eyebrow">מדריך חינמי · להכין מחברת ועט</div>
     <h1>מטרות לא נועדו שנגיע אליהן</h1>
     <p class="sub">איך להציב מטרה, להפוך אותה לפעולות, ולדעת שאתה בדרך הנכונה</p>
     <div class="by">מאת מתן משיח</div>
@@ -159,7 +195,20 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p>״לא יודע״.</p>
     <p>הם לא הגיעו לשום מקום.</p>
   </div>
-  <p>המדריך הזה קצר בכוונה. שלושה חלקים, ובסוף כל אחד פעולה אחת לעשות עוד היום.</p>
+  <p>המדריך הזה קצר בכוונה, ועובדים איתו עם עט ביד. בכל פעם שתראה דף כזה, תעצור, תכתוב במחברת, ורק אז תמשיך לקרוא.</p>
+
+  <div class="sheet" id="sheet-1" data-sheet="1">
+    <span class="now">עכשיו כותבים <span class="mono" dir="ltr">1/8</span></span>
+    <h3>תוציא מחברת ועט</h3>
+    <p>דף, מחברת, מה שיש לידך. עכשיו, לפני שאתה ממשיך לקרוא.</p>
+    <ul class="lines">
+      <li>התאריך של היום:</li>
+      <li>מטרה שרציתי להציב, ולא הצבתי כי פחדתי:</li>
+      <li class="blank" aria-hidden="true"></li>
+      <li class="blank" aria-hidden="true"></li>
+    </ul>
+    <button class="wrote" type="button" aria-pressed="false">כתבתי</button>
+  </div>
 </section>
 
 <section id="part-1">
@@ -172,6 +221,25 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p>היא לא יכולה להיות מטרה ״ריאלית״, והיא לא יכולה להיות מטרה משעממת. היא צריכה להיות סיבה לקום בבוקר ולהתרגש לבצע את הפעולות, ומשהו שמרגש אותך גם כשאתה הולך לישון בלילה. מטרה שמבעירה בך את התשוקה.</p>
     <p class="punch">בלי תשוקה, שום דבר לא קורה.</p>
     <p>ומה שנראה לך ריאלי, כנראה נמוך מדי.</p>
+  </div>
+
+  <div class="sheet" id="sheet-2" data-sheet="2">
+    <span class="now">עכשיו כותבים <span class="mono" dir="ltr">2/8</span></span>
+    <h3>תכתוב כל מה שאתה רוצה</h3>
+    <p>3 דקות, בלי לעצור ובלי לחשוב אם זה ריאלי. כמה שיותר שורות.</p>
+    <div class="timer">
+      <button class="timer-btn" id="timer-btn" type="button">להתחיל 3 דקות</button>
+      <span class="mono timer-left" id="timer-left" dir="ltr" role="timer">3:00</span>
+    </div>
+    <p class="timer-msg hide" id="timer-msg" role="status">נגמר הזמן. תניח את העט.</p>
+    <ul class="lines" aria-hidden="true">
+      <li class="blank" aria-hidden="true"></li>
+      <li class="blank" aria-hidden="true"></li>
+      <li class="blank" aria-hidden="true"></li>
+      <li class="blank" aria-hidden="true"></li>
+    </ul>
+    <p class="after">עכשיו תקיף בעיגול את השורה שהכי מרגשת אותך.</p>
+    <button class="wrote" type="button" aria-pressed="false">כתבתי</button>
   </div>
 
   <div class="point">
@@ -188,9 +256,19 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p class="example">למשל: ״להחזיק תיק נוסטרו 6 חודשים רצופים בלי לשרוף אותו, עד סוף 2027״.</p>
   </div>
 
-  <div class="action">
-    <span class="label">הפעולה להיום</span>
-    <p>תכתוב את המטרה שלך במשפט אחד: מה, כמה, ועד מתי. קראת אותה ולא התרגשת? היא קטנה מדי.</p>
+  <div class="sheet" id="sheet-3" data-sheet="3">
+    <span class="now">עכשיו כותבים <span class="mono" dir="ltr">3/8</span></span>
+    <h3>תכתוב את המטרה במשפט אחד</h3>
+    <p>קח את השורה שהקפת, ותהפוך אותה למטרה.</p>
+    <ul class="lines">
+      <li>מה:</li>
+      <li>כמה:</li>
+      <li>עד מתי:</li>
+      <li>ובמשפט אחד:</li>
+      <li class="blank" aria-hidden="true"></li>
+    </ul>
+    <p class="after">עכשיו תקרא אותה בקול. לא התרגשת? היא קטנה מדי. תכתוב אחת גדולה יותר.</p>
+    <button class="wrote" type="button" aria-pressed="false">כתבתי</button>
   </div>
 </section>
 
@@ -209,11 +287,40 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p>איך אתה רוצה לסיים את הרבעון הקרוב כדי להשיג את המטרה של השנה? ואיך אתה רוצה לסיים את החודש הקרוב כדי לעמוד ביעד של הרבעון?</p>
   </div>
 
+  <div class="sheet" id="sheet-4" data-sheet="4">
+    <span class="now">עכשיו כותבים <span class="mono" dir="ltr">4/8</span></span>
+    <h3>תכתוב את היעדים</h3>
+    <ul class="lines">
+      <li>בסוף 2027:</li>
+      <li class="blank" aria-hidden="true"></li>
+      <li>בסוף הרבעון הקרוב:</li>
+      <li class="blank" aria-hidden="true"></li>
+      <li>בסוף החודש הקרוב:</li>
+      <li class="blank" aria-hidden="true"></li>
+    </ul>
+    <button class="wrote" type="button" aria-pressed="false">כתבתי</button>
+  </div>
+
   <div class="point">
     <h3><span class="mono">2</span>תבחר שלוש פעולות</h3>
     <p>תחשוב על האדם שכבר חי את המטרה שלך. מה הוא עושה? איך נראה היום שלו? אילו פעולות הוא מבצע?</p>
     <p>עכשיו תבחר שלוש פעולות שהוא עושה, ותיישם אותן.</p>
     <p class="example">לדוגמה: לתעד כל עסקה ביומן המסחר. לבצע סשן בקטסט פעם בשבוע. לשבת לסשן למידה קבוע.</p>
+  </div>
+
+  <div class="sheet" id="sheet-5" data-sheet="5">
+    <span class="now">עכשיו כותבים <span class="mono" dir="ltr">5/8</span></span>
+    <h3>תכתוב את היום שלו</h3>
+    <p>של האדם שכבר חי את המטרה שלך, מהרגע שהוא קם ועד שהוא הולך לישון. כל פעולה בשורה.</p>
+    <ul class="lines" aria-hidden="true">
+      <li class="blank" aria-hidden="true"></li>
+      <li class="blank" aria-hidden="true"></li>
+      <li class="blank" aria-hidden="true"></li>
+      <li class="blank" aria-hidden="true"></li>
+      <li class="blank" aria-hidden="true"></li>
+    </ul>
+    <p class="after">עכשיו תסמן וי ליד שלוש פעולות שאתה לוקח ממנו.</p>
+    <button class="wrote" type="button" aria-pressed="false">כתבתי</button>
   </div>
 
   <div class="point">
@@ -223,9 +330,20 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p>באיזה יום ובאיזו שעה אתה מבצע את סשן הבקטסט? מתי אתה מתעד ביומן המסחר? תכתוב את זה. על הנייר, ביומן, עם יום ושעה.</p>
   </div>
 
-  <div class="action">
-    <span class="label">הפעולה להיום</span>
-    <p>תפתח את היומן ותקבע לכל אחת משלוש הפעולות יום ושעה בשבוע הקרוב.</p>
+  <div class="sheet" id="sheet-6" data-sheet="6">
+    <span class="now">עכשיו כותבים <span class="mono" dir="ltr">6/8</span></span>
+    <h3>תכתוב לכל פעולה יום ושעה</h3>
+    <p>בשבוע הקרוב.</p>
+    <table class="grid slots">
+      <thead><tr><th scope="col">הפעולה</th><th scope="col">יום</th><th scope="col">שעה</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td></td><td></td></tr>
+        <tr><th scope="row">2</th><td></td><td></td></tr>
+        <tr><th scope="row">3</th><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="after">עכשיו תפתח את היומן ותכניס את שלושתן.</p>
+    <button class="wrote" type="button" aria-pressed="false">כתבתי</button>
   </div>
 </section>
 
@@ -242,6 +360,21 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p>ביצעתי את מה שקבעתי ביומן?</p>
   </div>
 
+  <div class="sheet" id="sheet-7" data-sheet="7">
+    <span class="now">עכשיו כותבים <span class="mono" dir="ltr">7/8</span></span>
+    <h3>תצייר טבלת מעקב</h3>
+    <p>שלוש שורות לפעולות, ארבע עמודות לשבועות. בסוף כל שבוע, וי או איקס.</p>
+    <table class="grid weeks">
+      <thead><tr><th scope="col">שבוע</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">פעולה 1</th><td></td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">פעולה 2</th><td></td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">פעולה 3</th><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <button class="wrote" type="button" aria-pressed="false">כתבתי</button>
+  </div>
+
   <div class="point">
     <h3><span class="mono">2</span>פעם בחודש, פגישת מדדים</h3>
     <p>כמו בכל עסק: יושבים מול המספרים ומשווים לחודש הקודם.</p>
@@ -255,9 +388,33 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p class="punch">כל עוד הפעולות מתבצעות, אתה בדרך הנכונה.</p>
   </div>
 
-  <div class="action">
-    <span class="label">הפעולה להיום</span>
-    <p>תקבע ביומן פגישת מדדים לסוף החודש. אתה, יומן המסחר והמספרים שלך.</p>
+  <div class="sheet" id="sheet-8" data-sheet="8">
+    <span class="now">עכשיו כותבים <span class="mono" dir="ltr">8/8</span></span>
+    <h3>תקבע פגישת מדדים, ותחתום</h3>
+    <p>בסוף החודש. אתה, יומן המסחר והמספרים שלך.</p>
+    <ul class="lines">
+      <li>פגישת המדדים הראשונה שלי, תאריך ושעה:</li>
+      <li class="blank" aria-hidden="true"></li>
+      <li>מה שכתבתי כאן, אני מבצע. חתימה:</li>
+      <li class="blank" aria-hidden="true"></li>
+    </ul>
+    <p class="after">תכניס את הפגישה ליומן. אחר כך תתלוש את הדף עם המטרה, ותתלה אותו ליד המסך.</p>
+    <button class="wrote" type="button" aria-pressed="false">כתבתי</button>
+  </div>
+
+  <div class="recap">
+    <h3>מה כבר כתוב במחברת שלך</h3>
+    <p class="count" id="recap-count" role="status">סימנת 0 מתוך 8</p>
+    <ol>
+      <li data-recap="1"><a href="#sheet-1">המטרה שפחדת להציב</a></li>
+      <li data-recap="2"><a href="#sheet-2">כל מה שאתה רוצה</a></li>
+      <li data-recap="3"><a href="#sheet-3">המטרה במשפט אחד</a></li>
+      <li data-recap="4"><a href="#sheet-4">היעדים</a></li>
+      <li data-recap="5"><a href="#sheet-5">שלוש הפעולות</a></li>
+      <li data-recap="6"><a href="#sheet-6">יום ושעה לכל פעולה</a></li>
+      <li data-recap="7"><a href="#sheet-7">טבלת המעקב</a></li>
+      <li data-recap="8"><a href="#sheet-8">פגישת מדדים וחתימה</a></li>
+    </ol>
   </div>
 </section>
 
@@ -285,7 +442,7 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p>אחד מהיועצים שלנו ייצור איתך קשר לשיחת ייעוץ. עד אז, שלוש הפעולות שלך מחכות ביומן.</p>
   </div>
 
-  <p class="signoff">ואם זה לא הזמן, גם זה בסדר. קח את שלושת החלקים ותתחיל מהפעולה הראשונה.<b>מתן</b></p>
+  <p class="signoff">ואם זה לא הזמן, גם זה בסדר. קח את המחברת ותתחיל מהפעולה הראשונה.<b>מתן</b></p>
 </section>
 
 </main>
@@ -297,6 +454,88 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p class="disclaimer">מסחר בשוק ההון כרוך בסיכון. אין באמור ייעוץ השקעות או הבטחה לתוצאה.</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // The reader writes on paper; the page only remembers which sheets were marked as written, on this device.
+  var STORAGE_KEY = 'matara-written';
+  var TIMER_SECONDS = 180;
+  var TICK_MS = 250;
+  var TIMER_START = 'להתחיל 3 דקות', TIMER_STOP = 'להתחיל מחדש';
+
+  var sheets = Array.prototype.slice.call(document.querySelectorAll('.sheet'));
+  var written = loadWritten();
+
+  function loadWritten() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(saved) ? saved.map(String) : [];
+    } catch (error) {
+      return []; // private window or blocked storage: start clean
+    }
+  }
+
+  function saveWritten() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(written)); } catch (error) { /* the marks still work for this visit */ }
+  }
+
+  function render() {
+    var done = 0;
+    sheets.forEach(function (sheet) {
+      var id = sheet.getAttribute('data-sheet');
+      var isDone = written.indexOf(id) !== -1;
+      if (isDone) done += 1;
+      sheet.querySelector('.wrote').setAttribute('aria-pressed', isDone ? 'true' : 'false');
+      document.querySelector('[data-recap="' + id + '"]').classList.toggle('on', isDone);
+    });
+    document.getElementById('recap-count').textContent = 'סימנת ' + done + ' מתוך ' + sheets.length;
+  }
+
+  sheets.forEach(function (sheet) {
+    sheet.querySelector('.wrote').addEventListener('click', function () {
+      var id = sheet.getAttribute('data-sheet');
+      written = written.indexOf(id) === -1 ? written.concat(id) : written.filter(function (item) { return item !== id; });
+      saveWritten();
+      render();
+    });
+  });
+
+  var timerButton = document.getElementById('timer-btn');
+  var timerLeft = document.getElementById('timer-left');
+  var timerMessage = document.getElementById('timer-msg');
+  var ticking = null;
+
+  function showLeft(seconds) {
+    timerLeft.textContent = Math.floor(seconds / 60) + ':' + ('0' + (seconds % 60)).slice(-2);
+  }
+
+  function stopTimer() {
+    clearInterval(ticking);
+    ticking = null;
+    timerButton.textContent = TIMER_START;
+  }
+
+  timerButton.addEventListener('click', function () {
+    if (ticking) clearInterval(ticking);
+    // Counted from the clock, so a locked phone does not stretch the three minutes.
+    var endsAt = Date.now() + TIMER_SECONDS * 1000;
+    timerMessage.classList.add('hide');
+    timerButton.textContent = TIMER_STOP;
+    showLeft(TIMER_SECONDS);
+    ticking = setInterval(function () {
+      var left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+      showLeft(left);
+      if (left > 0) return;
+      stopTimer();
+      timerMessage.classList.remove('hide');
+    }, TICK_MS);
+  });
+
+  render();
+})();
+</script>
 
 <script>
 (function () {
