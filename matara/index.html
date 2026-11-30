@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מטרות לא נועדו שנגיע אליהן · מדריך להצבת מטרות · מתן משיח</title>
+<meta name="description" content="מדריך קצר של מתן משיח: איך להציב מטרה, להפוך אותה לפעולות ביומן, ולדעת שאתה בדרך הנכונה. שלושה חלקים, ובכל אחד פעולה אחת לעשות עוד היום.">
+<meta property="og:title" content="מטרות לא נועדו שנגיע אליהן · מתן משיח">
+<meta property="og:description" content="איך להציב מטרה, להפוך אותה לפעולות, ולדעת שאתה בדרך הנכונה. מדריך קצר של מתן משיח.">
+<meta property="og:site_name" content="MasterTrader">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://matanmashiah.com/matara/">
+<link rel="canonical" href="https://matanmashiah.com/matara/">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#08090c;--panel:#0e0f14;--text:#F4F5F7;--soft:#c3c8d1;--dim:#a3a9b3;
+        --accent:#E4322A;--accent-bright:#FF4A3D;--line:#1e2027;--line-strong:#2c2f39;--bad:#ff8a8a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body{background:var(--ink);color:var(--text);font-family:'Heebo',system-ui,sans-serif;
+       font-size:18px;line-height:1.75;-webkit-font-smoothing:antialiased;
+       overflow-x:hidden;overflow-wrap:break-word}
+  .wrap{max-width:680px;margin:0 auto;padding:0 22px}
+  .hide{display:none !important}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--text);outline-offset:3px}
+
+  /* Space Mono has no Hebrew: it is used for Latin and digits only */
+  .mono{font-family:'Space Mono',monospace;font-weight:700}
+
+  header{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+  .brand{letter-spacing:.2em;font-size:13px;color:var(--soft);margin-bottom:34px;text-align:right}
+  .brand b{color:var(--accent)}
+  .eyebrow{font-weight:800;font-size:15px;letter-spacing:.08em;color:var(--accent-bright);margin-bottom:14px}
+  h1{font-size:clamp(38px,10vw,60px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
+  .sub{color:var(--soft);font-size:clamp(18px,4.6vw,21px);line-height:1.5;margin-top:18px;max-width:30ch}
+  .by{font-weight:500;font-size:15px;color:var(--dim);margin-top:26px}
+
+  .toc{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
+  .toc li{border-bottom:1px solid var(--line)}
+  .toc a{display:grid;grid-template-columns:44px 1fr;align-items:baseline;gap:6px;
+         padding:14px 0;text-decoration:none;font-weight:700;font-size:17px}
+  .toc .mono{color:var(--accent-bright);font-size:14px}
+  .toc a:hover{color:var(--accent-bright)}
+
+  main{padding-bottom:8px}
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  p{margin:0 0 16px}
+  p b{font-weight:800;color:#fff}
+  .lead{font-size:clamp(22px,5.6vw,27px);font-weight:800;line-height:1.3;margin-bottom:20px}
+  .thought{color:var(--soft);font-weight:500}
+
+  .dialogue{margin:26px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .dialogue p{margin:0 0 6px;color:var(--soft)}
+  .dialogue p:last-child{margin:14px 0 0;color:#fff;font-weight:700}
+
+  .part-num{display:block;color:var(--accent-bright);font-size:15px;letter-spacing:.14em;margin-bottom:12px}
+  h2{font-size:clamp(28px,7.2vw,38px);font-weight:900;line-height:1.12;letter-spacing:-.015em;margin-bottom:18px}
+  .intro{color:var(--soft);font-size:clamp(18px,4.4vw,20px);margin-bottom:8px}
+
+  .point{margin-top:30px}
+  h3{display:grid;grid-template-columns:34px 1fr;align-items:baseline;
+     font-size:clamp(20px,5vw,23px);font-weight:800;line-height:1.3;margin-bottom:10px}
+  h3 .mono{color:var(--accent-bright);font-size:15px}
+  .point p{padding-inline-start:34px}
+  .punch{font-weight:800;color:#fff}
+  .example{color:var(--soft)}
+
+  .action{margin-top:34px;padding:20px 20px 18px;background:var(--panel);
+          border:1px solid var(--line-strong);border-radius:12px}
+  .action .label{display:block;font-weight:800;font-size:13px;letter-spacing:.1em;
+                 color:var(--accent-bright);margin-bottom:8px}
+  .action p{margin:0;font-weight:500;color:#fff;font-size:clamp(17px,4.2vw,19px);line-height:1.6}
+
+  .principle{margin:30px 0 6px;padding:26px 0;text-align:center;
+             border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .principle p{margin:0;font-size:clamp(22px,5.8vw,28px);font-weight:900;line-height:1.3}
+  .principle .src{display:block;margin-top:10px;font-size:15px;font-weight:500;color:var(--dim)}
+
+  .cta{border-bottom:none}
+  .formbox{margin-top:24px;padding:24px 20px 20px;background:var(--panel);
+           border:1px solid var(--line-strong);border-radius:14px}
+  label.f{display:block;font-size:15px;font-weight:700;color:var(--soft);margin:16px 0 6px}
+  label.f:first-of-type{margin-top:0}
+  input.in{display:block;width:100%;padding:14px 16px;border-radius:9px;border:1.5px solid var(--line-strong);
+           background:#05060a;color:#fff;font:inherit;font-size:18px}
+  input.in:focus{outline:none;border-color:var(--accent-bright);box-shadow:0 0 0 3px rgba(228,50,42,.18)}
+  input.in.bad{border-color:var(--bad)}
+  input.in[type=tel]{direction:ltr;text-align:right}
+  /* Bot trap. No negative offset: on an RTL page it opens a horizontal scrollbar */
+  .hp{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;clip-path:inset(50%);pointer-events:none}
+  .btn{display:block;width:100%;margin-top:22px;padding:17px 20px;border:0;border-radius:11px;cursor:pointer;
+       background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:clamp(18px,4.6vw,20px);
+       transition:background .15s}
+  .btn:hover{background:var(--accent-bright)}
+  .btn[disabled]{opacity:.65;cursor:progress}
+  .fine{margin:14px 0 0;text-align:center;font-size:15.5px;color:var(--soft)}
+  .consent{margin:8px 0 0;text-align:center;font-size:13px;color:var(--dim)}
+  .err{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:16px;
+       border:1px solid rgba(255,138,138,.5);background:rgba(255,138,138,.08)}
+  .err a{color:var(--accent-bright);font-weight:700}
+  .done:focus{outline:none}
+  .done .ok{font-size:clamp(26px,7vw,32px);font-weight:900;line-height:1.15;margin-bottom:10px}
+  .done p{margin:0;color:var(--soft)}
+  .signoff{margin-top:30px;color:var(--soft)}
+  .signoff b{display:block;margin-top:8px;color:#fff;font-weight:800}
+
+  footer{padding:34px 0 64px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:15px}
+  footer .name{font-weight:700;color:var(--soft)}
+  .contact{margin-top:14px}
+  .contact a{display:inline-block;margin-top:4px;font-size:19px;color:var(--text);text-decoration:none}
+  .disclaimer{margin-top:20px;font-size:13px;line-height:1.65}
+
+  @media(max-width:420px){
+    header{padding:44px 0 36px}
+    section{padding:36px 0}
+    .formbox{padding:22px 16px 18px}
+  }
+</style>
+<!-- Meta Pixel (shared) -->
+<script src="../js/pixel.js"></script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand mono" dir="ltr">MASTER<b>TRADER</b></div>
+    <div class="eyebrow">מדריך חינמי</div>
+    <h1>מטרות לא נועדו שנגיע אליהן</h1>
+    <p class="sub">איך להציב מטרה, להפוך אותה לפעולות, ולדעת שאתה בדרך הנכונה</p>
+    <div class="by">מאת מתן משיח</div>
+    <ol class="toc">
+      <li><a href="#part-1"><span class="mono">01</span>איך מציבים מטרה</a></li>
+      <li><a href="#part-2"><span class="mono">02</span>איך מיישמים אותה בפועל</a></li>
+      <li><a href="#part-3"><span class="mono">03</span>איך מודדים, ואיך יודעים שאתה בדרך</a></li>
+    </ol>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <p class="lead">כתבת ״מטרה״.</p>
+  <p>רוב האנשים לא מציבים מטרות בכלל, והסיבה היא פחד.</p>
+  <p class="thought">״מה אם אציב מטרה ולא אגיע אליה? מה זה אומר עליי? שאני לוזר? שאני לא רציני?״</p>
+  <p>אז הם לא מציבים. מי שלא הציב, לא נכשל.</p>
+  <p>וזו טעות עוד לפני שהתחלנו, כי <b>מטרה לא נועדה כדי שנגיע אליה.</b> אני יודע שזה נשמע מוזר.</p>
+  <p>מטרה נועדה להתוות את המסלול. היא זו שאומרת לך אילו פעולות לבצע, איך לפעול, ואיזה אדם אתה צריך להיות בדרך. בלי מטרה, אין לך דרך לדעת מה הצעד הבא.</p>
+  <div class="dialogue">
+    <p>יוסי בא לאסוף את דני מהבית. דני נכנס לרכב ואומר: ״סע״.</p>
+    <p>״לאן?״</p>
+    <p>״לא יודע״.</p>
+    <p>הם לא הגיעו לשום מקום.</p>
+  </div>
+  <p>המדריך הזה קצר בכוונה. שלושה חלקים, ובסוף כל אחד פעולה אחת לעשות עוד היום.</p>
+</section>
+
+<section id="part-1">
+  <span class="part-num mono">01</span>
+  <h2>איך מציבים מטרה</h2>
+  <p class="intro">למטרה טובה יש שלושה תנאים.</p>
+
+  <div class="point">
+    <h3><span class="mono">1</span>היא מרגשת אותך</h3>
+    <p>היא לא יכולה להיות מטרה ״ריאלית״, והיא לא יכולה להיות מטרה משעממת. היא צריכה להיות סיבה לקום בבוקר ולהתרגש לבצע את הפעולות, ומשהו שמרגש אותך גם כשאתה הולך לישון בלילה. מטרה שמבעירה בך את התשוקה.</p>
+    <p class="punch">בלי תשוקה, שום דבר לא קורה.</p>
+    <p>ומה שנראה לך ריאלי, כנראה נמוך מדי.</p>
+  </div>
+
+  <div class="point">
+    <h3><span class="mono">2</span>היא רחוקה</h3>
+    <p>מטרה ל-5 השנים הקרובות, או לשנה הקרובה. לא מטרה לשבוע הקרוב. מטרה שתוכל לתת לה זמן להתהוות.</p>
+    <p>למה? כי היא גדולה.</p>
+    <p>ולמה היא גדולה? כי היא צריכה לרגש אותך, ורק מטרות גדולות מרגשות.</p>
+  </div>
+
+  <div class="point">
+    <h3><span class="mono">3</span>היא ברורה ומדידה</h3>
+    <p>״להיות סוחר יותר טוב״ זו לא מטרה. אחלה, לא אמרת כלום. מה זה אומר ״יותר טוב״?</p>
+    <p>מטרה טובה אפשר לבדוק. יש בה מספר, ויש לה תאריך.</p>
+    <p class="example">למשל: ״להחזיק תיק נוסטרו 6 חודשים רצופים בלי לשרוף אותו, עד סוף 2027״.</p>
+  </div>
+
+  <div class="action">
+    <span class="label">הפעולה להיום</span>
+    <p>תכתוב את המטרה שלך במשפט אחד: מה, כמה, ועד מתי. קראת אותה ולא התרגשת? היא קטנה מדי.</p>
+  </div>
+</section>
+
+<section id="part-2">
+  <span class="part-num mono">02</span>
+  <h2>איך מיישמים אותה בפועל</h2>
+  <p class="intro">מטרה גדולה מבצעים בפעולות קטנות.</p>
+  <div class="principle">
+    <p>כל פעולה קטנה מקדשת מטרה גדולה יותר.</p>
+    <span class="src">משפט שלמדתי מהמאמן שלי, ואני חי לפיו</span>
+  </div>
+
+  <div class="point">
+    <h3><span class="mono">1</span>תפרק אותה ליעדים</h3>
+    <p>מטרה של שנה מתחלקת לרבעונים ולחודשים.</p>
+    <p>איך אתה רוצה לסיים את הרבעון הקרוב כדי להשיג את המטרה של השנה? ואיך אתה רוצה לסיים את החודש הקרוב כדי לעמוד ביעד של הרבעון?</p>
+  </div>
+
+  <div class="point">
+    <h3><span class="mono">2</span>תבחר שלוש פעולות</h3>
+    <p>תחשוב על האדם שכבר חי את המטרה שלך. מה הוא עושה? איך נראה היום שלו? אילו פעולות הוא מבצע?</p>
+    <p>עכשיו תבחר שלוש פעולות שהוא עושה, ותיישם אותן.</p>
+    <p class="example">לדוגמה: לתעד כל עסקה ביומן המסחר. לבצע סשן בקטסט פעם בשבוע. לשבת לסשן למידה קבוע.</p>
+  </div>
+
+  <div class="point">
+    <h3><span class="mono">3</span>תשים אותן ביומן</h3>
+    <p>לא ״אני אזכור״. לא ״אני סומך על עצמי שאבצע את זה״.</p>
+    <p class="punch">אל תסמוך על עצמך. אתה עדיין לא אדם שצריך לסמוך על עצמו.</p>
+    <p>באיזה יום ובאיזו שעה אתה מבצע את סשן הבקטסט? מתי אתה מתעד ביומן המסחר? תכתוב את זה. על הנייר, ביומן, עם יום ושעה.</p>
+  </div>
+
+  <div class="action">
+    <span class="label">הפעולה להיום</span>
+    <p>תפתח את היומן ותקבע לכל אחת משלוש הפעולות יום ושעה בשבוע הקרוב.</p>
+  </div>
+</section>
+
+<section id="part-3">
+  <span class="part-num mono">03</span>
+  <h2>איך מודדים, ואיך יודעים שאתה בדרך</h2>
+  <p class="intro">אני מודד מטרות בידיעה שהמטרה עצמה לא מעניינת. גם זה נשמע מוזר, אז אסביר.</p>
+  <p>נניח שהצבתי לעצמי 10 משיכות ב-2027, ובסוף השנה משכתי 9. לא עמדתי במטרה. אוי ואבוי.</p>
+  <p>אבל בזכות ה-10 הבנתי מה אני צריך לעשות, איך אני צריך לפעול, ואיזה סוחר אני צריך להיות. זה כל מה שמעניין.</p>
+  <p class="punch">אז מה מודדים? את הפעולות.</p>
+
+  <div class="point">
+    <h3><span class="mono">1</span>פעם בשבוע, שאלה אחת</h3>
+    <p>ביצעתי את מה שקבעתי ביומן?</p>
+  </div>
+
+  <div class="point">
+    <h3><span class="mono">2</span>פעם בחודש, פגישת מדדים</h3>
+    <p>כמו בכל עסק: יושבים מול המספרים ומשווים לחודש הקודם.</p>
+    <p>המדדים ירדו? בודקים למה, ומה משנים עד הפגישה הבאה. המדדים עלו? בודקים מה עבד, וממשיכים לעשות אותו.</p>
+    <p>בלי יומן מסחר אין מדדים, ואין על מה לשבת.</p>
+  </div>
+
+  <div class="point">
+    <h3><span class="mono">3</span>לא עמדת ביעד של החודש?</h3>
+    <p>אל תלקה את עצמך. זה רק מחזק את הזהות של סוחר לא מקצוען. תבדוק מה קרה, תתקן, ותמשיך.</p>
+    <p class="punch">כל עוד הפעולות מתבצעות, אתה בדרך הנכונה.</p>
+  </div>
+
+  <div class="action">
+    <span class="label">הפעולה להיום</span>
+    <p>תקבע ביומן פגישת מדדים לסוף החודש. אתה, יומן המסחר והמספרים שלך.</p>
+  </div>
+</section>
+
+<section class="cta" id="call">
+  <h2>רוצה לעשות את זה עם איש מקצוע?</h2>
+  <p class="intro">צריך עזרה במסחר? רוצה הכוונה? תקוע, ורוצה להתייעץ עם איש מקצוע?</p>
+  <p>משאירים כאן שם וטלפון, ואחד מהיועצים שלנו ייצור איתך קשר לשיחת ייעוץ.</p>
+
+  <div class="formbox" id="lead-form">
+    <form id="lead" novalidate>
+      <label class="f" for="lead-name">שם מלא</label>
+      <input class="in" id="lead-name" name="name" type="text" autocomplete="name" required>
+      <label class="f" for="lead-phone">טלפון</label>
+      <input class="in" id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
+      <input class="hp" type="text" name="_honey" id="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="lead-btn" type="submit">לשיחת ייעוץ</button>
+    </form>
+    <div class="err hide" id="lead-err" role="alert">הפרטים לא נשמרו. נסו שוב, או <a id="lead-wa" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונחזור אליכם.</div>
+    <p class="fine">שיחת ייעוץ עם הצוות של מתן משיח.<br>בלי התחייבות.</p>
+    <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
+  </div>
+
+  <div class="formbox done hide" id="lead-done" role="status" tabindex="-1">
+    <div class="ok">הפרטים נקלטו.</div>
+    <p>אחד מהיועצים שלנו ייצור איתך קשר לשיחת ייעוץ. עד אז, שלוש הפעולות שלך מחכות ביומן.</p>
+  </div>
+
+  <p class="signoff">ואם זה לא הזמן, גם זה בסדר. קח את שלושת החלקים ותתחיל מהפעולה הראשונה.<b>מתן</b></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="name">מתן משיח · MasterTrader</div>
+    <p class="contact">יש לכם שאלות? מוזמנים לפנות אלינו בוואטסאפ<br><a class="mono" href="https://wa.me/972547667172" dir="ltr" aria-label="שליחת הודעה בוואטסאפ למספר 054-766-7172">054-766-7172</a></p>
+    <p class="disclaimer">מסחר בשוק ההון כרוך בסיכון. אין באמור ייעוץ השקעות או הבטחה לתוצאה.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // Same lead pipe as the other pages on the site: FormSubmit to the business inbox.
+  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/mashiah459@gmail.com';
+  var LEAD_SUBJECT = 'ליד חדש ממדריך מטרות';
+  var LEAD_TRACK = 'matara-guide';
+  var PIXEL_CONTENT_NAME = 'מדריך מטרות';
+  var EVENT_PREFIX = 'MT';
+  var WHATSAPP = '972547667172';
+  var MAX_SOURCE_LENGTH = 40;
+  var MIN_NAME_LENGTH = 2;
+  var BUSY_LABEL = 'שומרים את הפרטים...';
+
+  var byId = function (id) { return document.getElementById(id); };
+  var form = byId('lead'), button = byId('lead-btn'), errorBox = byId('lead-err');
+  var idleLabel = button.textContent;
+
+  // Where the reader came from (?src=ig-reel-december), kept with the lead so we know what brings calls.
+  function readSource() {
+    var query = new URLSearchParams(location.search);
+    var raw = query.get('src') || query.get('utm_source') || (query.has('fbclid') ? 'meta' : 'direct');
+    return raw.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, MAX_SOURCE_LENGTH) || 'direct';
+  }
+
+  function isValidPhone(value) {
+    var digits = value.replace(/\D/g, '');
+    if (digits.indexOf('972') === 0) digits = '0' + digits.slice(3);
+    return /^0\d{8,9}$/.test(digits);
+  }
+
+  function markField(field, isValid) {
+    field.classList.toggle('bad', !isValid);
+    field.setAttribute('aria-invalid', isValid ? 'false' : 'true');
+    return isValid;
+  }
+
+  function newEventId() {
+    return EVENT_PREFIX + '_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+  }
+
+  function showDone() {
+    byId('lead-form').classList.add('hide');
+    var done = byId('lead-done');
+    done.classList.remove('hide');
+    done.focus();
+    done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function showError(name) {
+    var text = 'היי, ניסיתי להשאיר פרטים לשיחת ייעוץ במדריך המטרות' + (name ? ' (' + name + ')' : '') + ' וזה לא נשמר.';
+    byId('lead-wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+    errorBox.classList.remove('hide');
+    button.disabled = false;
+    button.textContent = idleLabel;
+  }
+
+  function trackLead(eventId) {
+    if (window.fbq) window.fbq('track', 'Lead', { content_name: PIXEL_CONTENT_NAME }, { eventID: eventId });
+  }
+
+  function sendLead(name, phone, source, eventId) {
+    return fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: LEAD_SUBJECT + ' · ' + source,
+        _template: 'table',
+        'שם': name,
+        'טלפון': phone,
+        'מקור': source,
+        'נרשם בתאריך': new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }),
+        track: LEAD_TRACK,
+        event_id: eventId
+      })
+    })
+    .then(function (response) {
+      return response.ok ? response.json() : Promise.reject(new Error('status ' + response.status));
+    })
+    .then(function (data) {
+      if (String(data.success) !== 'true') throw new Error('lead endpoint refused the submission');
+    });
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (byId('lead-hp').value) return; // bot
+
+    var nameField = byId('lead-name'), phoneField = byId('lead-phone');
+    var name = nameField.value.trim(), phone = phoneField.value.trim();
+    var nameOk = markField(nameField, name.length >= MIN_NAME_LENGTH);
+    var phoneOk = markField(phoneField, isValidPhone(phone));
+    if (!nameOk) { nameField.focus(); return; }
+    if (!phoneOk) { phoneField.focus(); return; }
+
+    errorBox.classList.add('hide');
+    button.disabled = true;
+    button.textContent = BUSY_LABEL;
+
+    var source = readSource(), eventId = newEventId();
+    sendLead(name, phone, source, eventId)
+      .then(function () { trackLead(eventId); showDone(); })
+      .catch(function (error) {
+        console.error('guide lead submit failed', { source: source, eventId: eventId, error: String(error) });
+        showError(name);
+      });
+  });
+})();
+</script>
+
+</body>
+</html>
