@@ -426,7 +426,7 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
   <div class="formbox" id="lead-form">
     <form id="lead" novalidate>
       <label class="f" for="lead-name">שם מלא</label>
-      <input class="in" id="lead-name" name="name" type="text" autocomplete="name" required>
+      <input class="in" id="lead-name" name="name" type="text" autocomplete="name" maxlength="80" required>
       <label class="f" for="lead-phone">טלפון</label>
       <input class="in" id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
       <input class="hp" type="text" name="_honey" id="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -541,8 +541,13 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
 (function () {
   'use strict';
 
-  // Same lead pipe as the other pages on the site: FormSubmit to the business inbox.
-  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/mashiah459@gmail.com';
+  // The lead is saved in the database first. "נקלטו" is shown only after that save succeeded.
+  // The key is the public browser key: it can run submit_site_lead and nothing else on the leads table.
+  var SAVE_ENDPOINT = 'https://tlrvrenvebekdvqnmyzg.supabase.co/rest/v1/rpc/submit_site_lead';
+  var SAVE_KEY = 'sb_publishable_SEcX-BkIX9_VzdtEg2pTug_E2cUzESt';
+  var SAVE_TIMEOUT_MS = 12000;
+  // Email alert only. It is slow and not always delivered, so nothing waits for it.
+  var ALERT_ENDPOINT = 'https://formsubmit.co/ajax/mashiah459@gmail.com';
   var LEAD_SUBJECT = 'ליד חדש ממדריך מטרות';
   var LEAD_TRACK = 'matara-guide';
   var PIXEL_CONTENT_NAME = 'מדריך מטרות';
@@ -599,9 +604,28 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     if (window.fbq) window.fbq('track', 'Lead', { content_name: PIXEL_CONTENT_NAME }, { eventID: eventId });
   }
 
-  function sendLead(name, phone, source, eventId) {
-    return fetch(LEAD_ENDPOINT, {
+  function saveLead(name, phone, source) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, SAVE_TIMEOUT_MS);
+    return fetch(SAVE_ENDPOINT, {
       method: 'POST',
+      signal: controller.signal,
+      headers: { 'Content-Type': 'application/json', 'apikey': SAVE_KEY },
+      body: JSON.stringify({ p_name: name, p_phone: phone, p_track: LEAD_TRACK, p_source: source })
+    })
+    .then(function (response) {
+      return response.ok ? response.json() : Promise.reject(new Error('status ' + response.status));
+    })
+    .then(function (data) {
+      if (!data || data.ok !== true) throw new Error('lead was not saved');
+    })
+    .finally(function () { clearTimeout(timer); });
+  }
+
+  function alertByEmail(name, phone, source, eventId) {
+    fetch(ALERT_ENDPOINT, {
+      method: 'POST',
+      keepalive: true, // still goes out if the reader closes the page
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         _subject: LEAD_SUBJECT + ' · ' + source,
@@ -613,12 +637,8 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
         track: LEAD_TRACK,
         event_id: eventId
       })
-    })
-    .then(function (response) {
-      return response.ok ? response.json() : Promise.reject(new Error('status ' + response.status));
-    })
-    .then(function (data) {
-      if (String(data.success) !== 'true') throw new Error('lead endpoint refused the submission');
+    }).catch(function (error) {
+      console.warn('lead email alert failed', { source: source, eventId: eventId, error: String(error) });
     });
   }
 
@@ -638,7 +658,8 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     button.textContent = BUSY_LABEL;
 
     var source = readSource(), eventId = newEventId();
-    sendLead(name, phone, source, eventId)
+    alertByEmail(name, phone, source, eventId);
+    saveLead(name, phone, source)
       .then(function () { trackLead(eventId); showDone(); })
       .catch(function (error) {
         console.error('guide lead submit failed', { source: source, eventId: eventId, error: String(error) });
