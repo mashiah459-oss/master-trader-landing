@@ -179,6 +179,19 @@
        transition:background .15s}
   .btn:hover{background:var(--accent-bright)}
   .btn[disabled]{opacity:.65;cursor:progress}
+  .attach{margin-top:20px}
+  .attach-pick{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:9px 0;font-size:17px;font-weight:700;
+               line-height:1.5;cursor:pointer}
+  .attach-pick input{flex:none;width:26px;height:26px;margin:0;border:2px solid var(--dim);border-radius:6px;background:#05060a;
+                     cursor:pointer;-webkit-appearance:none;appearance:none}
+  .attach-pick input:checked{border-color:var(--accent);background:var(--accent)}
+  .attach-pick input::before{content:"";display:block;color:#fff;font:800 17px/22px 'Heebo',system-ui,sans-serif;text-align:center}
+  .attach-pick input:checked::before{content:"✓"}
+  .attach-why{margin:0;font-size:15.5px;line-height:1.5;color:var(--soft)}
+  .attach-list{margin-top:12px;padding:14px 16px;border:1px solid var(--line-strong);border-radius:9px;background:#05060a;
+               font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+  .attach-list p{margin:0;font-weight:700}
+  .attach-list ul{margin:6px 18px 0 0;padding:0;color:var(--soft)}
   .fine{margin:14px 0 0;text-align:center;font-size:15.5px;color:var(--soft)}
   .consent{margin:8px 0 0;text-align:center;font-size:13px;color:var(--dim)}
   .err{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:16px;
@@ -242,7 +255,7 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     <p>הם לא הגיעו לשום מקום.</p>
   </div>
   <p>המדריך הזה קצר בכוונה, וכותבים בו תוך כדי קריאה. בכל פעם שתראה דף מחברת כזה, תעצור, תכתוב בו, ורק אז תמשיך לקרוא.</p>
-  <p class="private">מה שתכתוב נשמר רק במכשיר שלך. אנחנו לא רואים את זה.</p>
+  <p class="private">מה שתכתוב נשמר רק במכשיר שלך. אנחנו לא רואים את זה, חוץ ממה שתבחר לצרף בעצמך לטופס שבסוף.</p>
 
   <div class="sheet" id="sheet-1" data-sheet="1">
     <span class="now">עכשיו כותבים <span class="mono" dir="ltr">1/8</span></span>
@@ -499,8 +512,17 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
       <label class="f" for="lead-phone">טלפון</label>
       <input class="in" id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
       <input class="hp" type="text" name="_honey" id="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" id="lead-btn" type="submit">לשיחת ייעוץ</button>
     </form>
+    <!-- Outside the form on purpose: the preview holds the reader's own words, and the pixel reads forms -->
+    <div class="attach hide" id="attach">
+      <label class="attach-pick" for="attach-box"><input id="attach-box" type="checkbox" autocomplete="off">לצרף את המטרה והפעולות שכתבתי</label>
+      <p class="attach-why">לא חובה. ככה היועץ יגיע לשיחה מוכן.</p>
+      <div class="attach-list hide" id="attach-list">
+        <p>זה מה שיצורף:</p>
+        <ul id="attach-lines"></ul>
+      </div>
+    </div>
+    <button class="btn" id="lead-btn" type="submit" form="lead">לשיחת ייעוץ</button>
     <div class="err hide" id="lead-err" role="alert">הפרטים לא נשמרו. נסו שוב, או <a id="lead-wa" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונחזור אליכם.</div>
     <p class="fine">שיחת ייעוץ עם הצוות של מתן משיח.<br>בלי התחייבות.</p>
     <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
@@ -589,6 +611,37 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     button.textContent = idleLabel;
   }
 
+  // The goal and the actions from the notebook. They go to the database only, never to the email alert or the pixel.
+  var attachBox = byId('attach-box');
+
+  function readNotebook() {
+    var notebook = window.mataraNotebook; // missing if notebook.js did not load; the form works without it
+    return notebook ? notebook.forAdvisor() : { goal: '', actions: [] };
+  }
+
+  function renderAttach() {
+    var written = readNotebook();
+    var lines = (written.goal ? ['המטרה: ' + written.goal] : []).concat(written.actions);
+    if (!lines.length) attachBox.checked = false;
+    byId('attach').classList.toggle('hide', !lines.length);
+    byId('attach-list').classList.toggle('hide', !attachBox.checked);
+    var list = byId('attach-lines');
+    list.textContent = '';
+    lines.forEach(function (line) {
+      var item = document.createElement('li');
+      item.textContent = line;
+      list.appendChild(item);
+    });
+  }
+
+  function withAttachment(lead) {
+    if (!attachBox.checked) return lead;
+    var written = readNotebook();
+    lead.p_goal = written.goal;
+    lead.p_actions = written.actions.map(function (action, index) { return (index + 1) + '. ' + action; }).join(' · ');
+    return lead;
+  }
+
   function trackLead(eventId) {
     if (window.fbq) window.fbq('track', 'Lead', { content_name: PIXEL_CONTENT_NAME }, { eventID: eventId });
   }
@@ -600,7 +653,7 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
       method: 'POST',
       signal: controller.signal,
       headers: { 'Content-Type': 'application/json', 'apikey': SAVE_KEY },
-      body: JSON.stringify({ p_name: name, p_phone: phone, p_track: LEAD_TRACK, p_source: source })
+      body: JSON.stringify(withAttachment({ p_name: name, p_phone: phone, p_track: LEAD_TRACK, p_source: source }))
     })
     .then(function (response) {
       return response.ok ? response.json() : Promise.reject(new Error('status ' + response.status));
@@ -655,6 +708,11 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
         showError(name);
       });
   });
+
+  // Last, so that a problem in the optional part can never stop the form itself.
+  attachBox.addEventListener('change', renderAttach);
+  if (window.mataraNotebook) document.addEventListener(window.mataraNotebook.changeEvent, renderAttach);
+  renderAttach();
 })();
 </script>
 
