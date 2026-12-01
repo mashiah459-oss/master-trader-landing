@@ -2,6 +2,7 @@
  * The notebook inside the goals guide: the reader writes on the sheets themselves.
  *
  * What is written stays in this browser's storage. Nothing in this file sends anything.
+ * The call form may read forAdvisor(), and sends it only if the reader ticked the box there.
  * Keep the reader's words out of buttons, links and forms: the Meta pixel on this page
  * reports the text of whatever is clicked.
  */
@@ -11,6 +12,9 @@
   var STORAGE_KEY = 'matara-notebook';
   var NONE = null; // no line picked
   var MAX_LINES = 40;
+  var MAX_GOAL_LENGTH = 300; // the lead function cuts at 300 for the goal and 500 for all the actions together
+  var MAX_ACTION_LENGTH = 150;
+  var CHANGE_EVENT = 'notebookchange';
   var SLOTS = [1, 2, 3];
   var WEEKS = [1, 2, 3, 4];
   var MARK_CYCLE = { '': 'v', v: 'x', x: '' };
@@ -359,6 +363,7 @@
     renderMarks();
     renderTracker();
     renderRecap();
+    document.dispatchEvent(new CustomEvent(CHANGE_EVENT));
   }
 
   /* ---------- three minutes ---------- */
@@ -479,6 +484,21 @@
       });
     }));
   }
+
+  /* ---------- what the call form may attach ---------- */
+
+  function oneLine(text, maxLength) {
+    return text.replace(/\s+/g, ' ').trim().slice(0, maxLength).trim();
+  }
+
+  function forAdvisor() {
+    return {
+      goal: oneLine(note('sentence') || joined([note('what'), note('howMuch'), note('until')]), MAX_GOAL_LENGTH),
+      actions: SLOTS.map(function (slot) { return oneLine(note('act' + slot), MAX_ACTION_LENGTH); }).filter(Boolean)
+    };
+  }
+
+  window.mataraNotebook = { forAdvisor: forAdvisor, changeEvent: CHANGE_EVENT };
 
   /* ---------- start ---------- */
 
