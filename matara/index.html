@@ -547,6 +547,7 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
 </footer>
 
 <script src="notebook.js"></script>
+<script src="progress.js"></script>
 
 <script>
 (function () {
@@ -646,6 +647,11 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     if (window.fbq) window.fbq('track', 'Lead', { content_name: PIXEL_CONTENT_NAME }, { eventID: eventId });
   }
 
+  // Reading depth (progress.js). Missing if that file did not load; the form works without it.
+  function reportStep(name) {
+    if (window.guideProgress) window.guideProgress.step(name);
+  }
+
   function saveLead(name, phone, source) {
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, SAVE_TIMEOUT_MS);
@@ -702,9 +708,10 @@ src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></
     var source = readSource(), eventId = newEventId();
     alertByEmail(name, phone, source, eventId);
     saveLead(name, phone, source)
-      .then(function () { trackLead(eventId); showDone(); })
+      .then(function () { trackLead(eventId); reportStep('form-sent'); showDone(); })
       .catch(function (error) {
         console.error('guide lead submit failed', { source: source, eventId: eventId, error: String(error) });
+        reportStep('form-error');
         showError(name);
       });
   });
