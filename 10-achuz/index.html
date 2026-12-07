@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-guide-page="10-achuz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>איך להיות מה-10% סוחרים? · מתן משיח</title>
+<meta name="description" content="שלוש פעולות ש-90% מהסוחרים לא עושים: להשקיע בעצמך, לעשות בקטסט אמיתי ולנהל יומן מסחר באופן מקצועי. מדריך קצר של מתן משיח.">
+<meta property="og:title" content="איך להיות מה-10% סוחרים? · מתן משיח">
+<meta property="og:description" content="פשוט תעשה את הפעולות ש-90% מהסוחרים לא עושים. מדריך קצר של מתן משיח.">
+<meta property="og:site_name" content="MasterTrader">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://matanmashiah.com/10-achuz/">
+<link rel="canonical" href="https://matanmashiah.com/10-achuz/">
+<meta name="theme-color" content="#eaf4fe">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--page:#eaf4fe;--paper:#ffffff;--ink:#0d1b2e;--soft:#3f5068;--dim:#5d6e85;
+        --blue:#1769e0;--blue-deep:#0f4fb0;--sky:#dcecfd;--sky-strong:#9cc8f7;--line:#d3e3f5;--bad:#c62828}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{background:var(--page);color:var(--ink);font-family:'Heebo',system-ui,sans-serif;
+       font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;
+       overflow-x:hidden;overflow-wrap:break-word}
+  .paper{background:var(--paper);max-width:640px;margin:0 auto;padding:0 24px;
+         border-inline:1px solid var(--line)}
+  .hide{display:none !important}
+  a{color:var(--blue-deep)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  p{margin:0 0 14px}
+
+  header{padding:40px 0 8px}
+  .brand{font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--blue-deep);margin-bottom:30px}
+  .tag{display:inline-block;background:var(--sky);color:var(--blue-deep);font-weight:700;font-size:14px;
+       padding:3px 12px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(38px,10.5vw,58px);font-weight:900;line-height:1.08;letter-spacing:-.02em}
+  .mark{background:linear-gradient(transparent 58%,var(--sky-strong) 58%);padding:0 4px}
+  .sub{font-size:clamp(19px,5vw,22px);font-weight:500;line-height:1.45;color:var(--soft);margin-top:18px}
+
+  .three{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+  .three li{border-bottom:1px solid var(--line)}
+  .three li:last-child{border-bottom:0}
+  .three a{display:grid;grid-template-columns:34px 1fr;align-items:baseline;gap:6px;padding:13px 0;
+           color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:1.4}
+  .three .n{color:var(--blue);font-weight:900;font-size:20px}
+
+  .act{padding:38px 0;border-top:1px solid var(--line)}
+  .act .n{display:block;font-size:64px;font-weight:900;line-height:1;color:var(--sky-strong);margin-bottom:6px}
+  h2{font-size:clamp(25px,6.6vw,31px);font-weight:900;line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
+  .miss{list-style:none;margin:4px 0 18px}
+  .miss li{position:relative;padding:0 22px 0 0;margin-bottom:8px;color:var(--soft)}
+  .miss li::before{content:"";position:absolute;right:2px;top:.72em;width:8px;height:2px;background:var(--dim)}
+  .do{background:var(--sky);border-right:4px solid var(--blue);border-radius:4px;padding:16px 18px;margin:6px 0 18px}
+  .do b{display:block;font-weight:800;color:var(--blue-deep);margin-bottom:4px}
+  .do p:last-child{margin-bottom:0}
+  .act > :last-child{margin-bottom:0}
+  .meter{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+  .meter li{background:var(--paper);border-radius:4px;padding:10px 6px;text-align:center;font-weight:800}
+
+  .sum{padding:36px 0;border-top:1px solid var(--line)}
+  .sum p{font-size:clamp(20px,5.2vw,23px);font-weight:700;line-height:1.45}
+  .sum p:last-child{color:var(--blue-deep);margin-bottom:0}
+
+  .call{padding:40px 0 44px;border-top:1px solid var(--line)}
+  .formbox{background:var(--page);border:1px solid var(--line);border-radius:8px;padding:22px 20px;margin-top:20px}
+  label.f{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+  .in{display:block;width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--paper);
+      border:1.5px solid var(--sky-strong);border-radius:6px;padding:12px 14px;margin-bottom:16px}
+  .in:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--sky)}
+  .in.bad{border-color:var(--bad)}
+  /* A phone number is typed left to right, also on a right-to-left page */
+  .in[type=tel]{direction:ltr;text-align:right}
+  .hp{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;clip-path:inset(50%);pointer-events:none}
+  .btn{display:block;width:100%;font:inherit;font-size:20px;font-weight:800;color:#fff;background:var(--blue);
+       border:0;border-radius:6px;padding:15px 18px;cursor:pointer}
+  .btn:hover{background:var(--blue-deep)}
+  .btn:disabled{opacity:.65;cursor:default}
+  .err{color:var(--bad);font-weight:700;font-size:16px;margin-top:14px}
+  .fine{color:var(--soft);font-size:15px;text-align:center;margin:16px 0 0}
+  .consent{color:var(--dim);font-size:13px;line-height:1.5;text-align:center;margin:10px 0 0}
+
+  footer{padding:30px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+  footer .name{font-weight:800;color:var(--ink);margin-bottom:8px}
+  footer .disclaimer{color:var(--dim);font-size:13px;margin:12px 0 0}
+</style>
+<script src="../js/pixel.js"></script>
+<noscript><img height="1" width="1" alt="" class="hide"
+src="https://www.facebook.com/tr?id=3092602027607133&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+<div class="paper">
+
+<header>
+  <div class="brand">MASTERTRADER</div>
+  <span class="tag">מדריך קצר · מתן משיח</span>
+  <h1>איך להיות <span class="mark">מה-10%</span> סוחרים?</h1>
+  <p class="sub">פשוט תעשה את הפעולות ש-90% מהסוחרים לא עושים.</p>
+
+  <ol class="three" aria-label="שלוש הפעולות">
+    <li><a href="#act-1"><span class="n">1</span>תשקיע בעצמך כמה שיותר בידע וכישורים</a></li>
+    <li><a href="#act-2"><span class="n">2</span>תעשה בקטסט אמיתי על שיטת המסחר שלך</a></li>
+    <li><a href="#act-3"><span class="n">3</span>תנהל יומן מסחר באופן מקצועי</a></li>
+  </ol>
+</header>
+
+<main>
+
+<section class="act sheet" id="act-1" data-sheet="1">
+  <span class="n" aria-hidden="true">1</span>
+  <h2>תשקיע בעצמך כמה שיותר בידע וכישורים</h2>
+  <p>רוב האנשים לא משקיעים בעצמם. רוב האנשים לא משקיעים בכלל.</p>
+  <p>תשווה השקעה בשוק ההון, בקריפטו או בנדל״ן להשקעה בעצמך. התשואה הפוטנציאלית של השקעה בעצמך היא אינסופית.</p>
+  <div class="do">
+    <b>שים לב ביום יום כמה אתה משקיע בעצמך:</b>
+    <ul class="meter">
+      <li>זמן</li>
+      <li>כסף</li>
+      <li>אנרגיה</li>
+    </ul>
+    <p>לעומת כמה אתה משקיע באנשים אחרים או בתחומים אחרים.</p>
+  </div>
+  <p>בסוף אתה הבעלים של העסק הזה שנקרא מסחר. ככל שתהיה מפותח יותר, מודע יותר לעצמך ולדפוסים שלך, מקצוען יותר וער יותר לבריאות הנפש שלך, כך תהיה טוב יותר.</p>
+</section>
+
+<section class="act sheet" id="act-2" data-sheet="2">
+  <span class="n" aria-hidden="true">2</span>
+  <h2>תעשה בקטסט אמיתי על שיטת המסחר שלך</h2>
+  <p>רוב הסוחרים לא עושים בקטסט. מי שעושה, מתייאש ממש מהר. ומי שלא מתייאש, עושה אותו לא נכון:</p>
+  <ul class="miss">
+    <li>עושה בקטסט על ימים שהוא זוכר. זה לא בקטסט אמיתי.</li>
+    <li>עושה בקטסט כללי, על כל הסשנים או על מלא שיטות, ולא על שיטה אחת ברורה.</li>
+    <li>וגם כשהוא עושה בקטסט כמו שצריך, הוא לא יודע מה לעשות עם המספרים שיצאו לו.</li>
+  </ul>
+  <div class="do">
+    <b>מה לעשות:</b>
+    <p>תלמד לעשות בקטסט מדויק, בדרך ברורה ומסודרת שאתה יכול לשחזר גם בלייב. ואחרי שעשית, תלמד מה עושים עם המספרים. לא בקטסט לחינם.</p>
+  </div>
+</section>
+
+<section class="act sheet" id="act-3" data-sheet="3">
+  <span class="n" aria-hidden="true">3</span>
+  <h2>תנהל יומן מסחר באופן מקצועי</h2>
+  <p>רוב הסוחרים לא מנהלים יומן מסחר. ומי שכן מנהל, סתם משלם ל-Tradezella או ל-TradeReport, כי הוא לא עושה עם היומן כלום:</p>
+  <ul class="miss">
+    <li>לא מתעד את הדברים הרלוונטיים.</li>
+    <li>לא משתמש במספרים שיוצאים לו.</li>
+    <li>לא יודע לזהות את הימים הקריטיים, אלה שיכולים לשפר אותו.</li>
+  </ul>
+  <div class="do">
+    <b>מה לעשות:</b>
+    <p>תלמד לנהל יומן מסחר באמת, ולהשתמש בידע שהוא נותן לך.</p>
+  </div>
+</section>
+
+<section class="sum">
+  <p>תשקיע בעצמך. תלמד לעשות בקטסט כמו שצריך. תלמד לנהל יומן מסחר כמו שצריך. ותיישם הכול.</p>
+  <p>אלה הפעולות ש-90% מהסוחרים לא עושים.</p>
+</section>
+
+<section class="call" id="call">
+  <h2>רוצה לעשות את זה ביחד איתנו?</h2>
+  <p>תשאיר שם מלא ומספר טלפון, ואחד מהיועצים שלנו ייצור איתך קשר בהקדם לשיחת ייעוץ.</p>
+
+  <div class="formbox" id="lead-form">
+    <form id="lead" novalidate>
+      <label class="f" for="lead-name">שם מלא</label>
+      <input class="in" id="lead-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+      <label class="f" for="lead-phone">טלפון</label>
+      <input class="in" id="lead-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
+      <input class="hp" type="text" name="_honey" id="lead-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="lead-btn" type="submit">לשיחת ייעוץ</button>
+    </form>
+    <div class="err hide" id="lead-err" role="alert">הפרטים לא נשמרו. נסו שוב, או <a id="lead-wa" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונחזור אליכם.</div>
+    <p class="fine">שיחת ייעוץ עם הצוות של מתן משיח.<br>בלי התחייבות.</p>
+    <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="name">מתן משיח · MasterTrader</div>
+  <p>יש לכם שאלות? מוזמנים לפנות אלינו בוואטסאפ<br><a href="https://wa.me/972547667172" dir="ltr" aria-label="שליחת הודעה בוואטסאפ למספר 054-766-7172">054-766-7172</a></p>
+  <p class="disclaimer">מסחר בשוק ההון כרוך בסיכון. אין באמור ייעוץ השקעות או הבטחה לתוצאה.</p>
+</footer>
+
+</div>
+
+<script src="../matara/progress.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  // The lead is saved in the database first. The thank-you page opens only after that save succeeded.
+  // The key is the public browser key: it can run submit_site_lead and nothing else on the leads table.
+  var SAVE_ENDPOINT = 'https://tlrvrenvebekdvqnmyzg.supabase.co/rest/v1/rpc/submit_site_lead';
+  var SAVE_KEY = 'sb_publishable_SEcX-BkIX9_VzdtEg2pTug_E2cUzESt';
+  var SAVE_TIMEOUT_MS = 12000;
+  // Email alert only. It is slow and not always delivered, so nothing waits for it.
+  var ALERT_ENDPOINT = 'https://formsubmit.co/ajax/mashiah459@gmail.com';
+  var LEAD_SUBJECT = 'ליד חדש ממדריך 10 אחוז';
+  var LEAD_TRACK = 'ten-percent-guide';
+  var THANKS_PAGE = 'todah/';
+  // Tells the thank-you page that a lead was just saved, so it reports one Lead to the pixel. Holds the event id only.
+  var LEAD_FLAG = 'tenPercentLeadEvent';
+  var EVENT_PREFIX = 'MT10';
+  var WHATSAPP = '972547667172';
+  var MAX_SOURCE_LENGTH = 40;
+  var MIN_NAME_LENGTH = 2;
+  var BUSY_LABEL = 'שומרים את הפרטים...';
+
+  var byId = function (id) { return document.getElementById(id); };
+  var form = byId('lead'), button = byId('lead-btn'), errorBox = byId('lead-err');
+  var idleLabel = button.textContent;
+
+  // Where the reader came from (?src=ig-carousel-10), kept with the lead so we know what brings calls.
+  function readSource() {
+    var query = new URLSearchParams(location.search);
+    var raw = query.get('src') || query.get('utm_source') || (query.has('fbclid') ? 'meta' : 'direct');
+    return raw.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, MAX_SOURCE_LENGTH) || 'direct';
+  }
+
+  function isValidPhone(value) {
+    var digits = value.replace(/\D/g, '');
+    if (digits.indexOf('972') === 0) digits = '0' + digits.slice(3);
+    return /^0\d{8,9}$/.test(digits);
+  }
+
+  function markField(field, isValid) {
+    field.classList.toggle('bad', !isValid);
+    field.setAttribute('aria-invalid', isValid ? 'false' : 'true');
+    return isValid;
+  }
+
+  function newEventId() {
+    return EVENT_PREFIX + '_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+  }
+
+  function showError(name) {
+    var text = 'היי, ניסיתי להשאיר פרטים לשיחת ייעוץ במדריך של ה-10%' + (name ? ' (' + name + ')' : '') + ' וזה לא נשמר.';
+    byId('lead-wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+    errorBox.classList.remove('hide');
+    button.disabled = false;
+    button.textContent = idleLabel;
+  }
+
+  // Reading depth (progress.js). Missing if that file did not load; the form works without it.
+  function reportStep(name) {
+    if (window.guideProgress) window.guideProgress.step(name);
+  }
+
+  function saveLead(name, phone, source) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, SAVE_TIMEOUT_MS);
+    return fetch(SAVE_ENDPOINT, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: { 'Content-Type': 'application/json', 'apikey': SAVE_KEY },
+      body: JSON.stringify({ p_name: name, p_phone: phone, p_track: LEAD_TRACK, p_source: source })
+    })
+    .then(function (response) {
+      return response.ok ? response.json() : Promise.reject(new Error('status ' + response.status));
+    })
+    .then(function (data) {
+      if (!data || data.ok !== true) throw new Error('lead was not saved');
+    })
+    .finally(function () { clearTimeout(timer); });
+  }
+
+  function alertByEmail(name, phone, source, eventId) {
+    fetch(ALERT_ENDPOINT, {
+      method: 'POST',
+      keepalive: true, // still goes out when the page moves on to the thank-you page
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: LEAD_SUBJECT + ' · ' + source,
+        _template: 'table',
+        'שם': name,
+        'טלפון': phone,
+        'מקור': source,
+        'נרשם בתאריך': new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }),
+        track: LEAD_TRACK,
+        event_id: eventId
+      })
+    }).catch(function (error) {
+      console.warn('lead email alert failed', { source: source, eventId: eventId, error: String(error) });
+    });
+  }
+
+  function openThanks(source, eventId) {
+    try {
+      sessionStorage.setItem(LEAD_FLAG, eventId);
+    } catch (error) {
+      console.warn('lead flag not kept, the thank-you page will not report the Lead', String(error));
+    }
+    location.href = THANKS_PAGE + '?src=' + encodeURIComponent(source);
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (byId('lead-hp').value) return; // bot
+
+    var nameField = byId('lead-name'), phoneField = byId('lead-phone');
+    var name = nameField.value.trim(), phone = phoneField.value.trim();
+    var nameOk = markField(nameField, name.length >= MIN_NAME_LENGTH);
+    var phoneOk = markField(phoneField, isValidPhone(phone));
+    if (!nameOk) { nameField.focus(); return; }
+    if (!phoneOk) { phoneField.focus(); return; }
+
+    errorBox.classList.add('hide');
+    button.disabled = true;
+    button.textContent = BUSY_LABEL;
+
+    var source = readSource(), eventId = newEventId();
+    alertByEmail(name, phone, source, eventId);
+    saveLead(name, phone, source)
+      .then(function () { reportStep('form-sent'); openThanks(source, eventId); })
+      .catch(function (error) {
+        console.error('guide lead submit failed', { source: source, eventId: eventId, error: String(error) });
+        reportStep('form-error');
+        showError(name);
+      });
+  });
+})();
+</script>
+
+</body>
+</html>
