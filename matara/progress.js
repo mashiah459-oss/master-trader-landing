@@ -10,7 +10,8 @@
 
   var ENDPOINT = 'https://tlrvrenvebekdvqnmyzg.supabase.co/rest/v1/rpc/track_guide_step';
   var KEY = 'sb_publishable_SEcX-BkIX9_VzdtEg2pTug_E2cUzESt'; // public browser key, same as the form's
-  var PAGE = 'matara';
+  // Another guide names itself on <html data-guide-page="...">; the goals guide is the default.
+  var PAGE = document.documentElement.getAttribute('data-guide-page') || 'matara';
   var MAX_SOURCE_LENGTH = 40;
   var SEEN_AFTER_MS = 1000; // a sheet flown past by a jump link or a fast flick is not counted
   var READING_LINE = '0px 0px -50% 0px'; // a sheet counts once it reaches the middle of the screen
