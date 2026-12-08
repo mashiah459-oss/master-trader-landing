@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>סיפור הצלחה · המסלול של מתן ותמיר</title>
-<meta name="description" content="סיפור הצלחה: המסלול של מתן ותמיר לסוחרים שכבר למדו, ועדיין לא עקביים. מתחילים בשיחת התאמה.">
-<meta property="og:title" content="סיפור הצלחה · המסלול של מתן ותמיר">
-<meta property="og:description" content="קודם הסוחר, אחר כך הטכניקה. מתחילים בשיחת התאמה.">
+<title>סיפור הצלחה · המסלול לסוחרים שרוצים להפוך את המסחר שלהם לעסק</title>
+<meta name="description" content="סיפור הצלחה: המסלול לסוחרים שרוצים להפוך את המסחר שלהם לעסק. מתחילים בשיחת התאמה.">
+<meta property="og:title" content="סיפור הצלחה · המסלול לסוחרים שרוצים להפוך את המסחר שלהם לעסק">
+<meta property="og:description" content="הגיע הזמן להפוך את התחביב לעסק. מתחילים בשיחת התאמה.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matanmashiah.com/sipur-hatzlacha/">
 <meta property="og:image" content="https://matanmashiah.com/sipur-hatzlacha/img/hall-hands.jpg">
@@ -69,7 +69,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
   .vid{ position:relative; margin-top:16px; aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#000; }
   .vid iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
   .vidmain{ margin-top:12px; border-color:rgba(34,184,255,.4); border-radius:18px; box-shadow:0 18px 60px rgba(0,0,0,.35); }
-  /* מקום הסרטון עד שהסרטון הערוך מגיע. הדף לא עולה לאוויר במצב הזה */
+  /* מקום הסרטון עד שהסרטון הערוך מגיע */
   .vidmain.empty, .story.empty{ display:grid; place-items:center; background:rgba(0,9,68,.55); border:1.5px dashed rgba(34,184,255,.6); box-shadow:none; }
   .vidslot{ padding:16px; text-align:center; font-weight:700; font-size:17px; color:var(--soft); }
   .vidslot span{ display:block; margin-top:4px; font-weight:400; font-size:14.5px; opacity:.8; }
@@ -109,6 +109,23 @@ fbq('init','3092602027607133');fbq('track','PageView');
   .body{ margin-top:14px; color:var(--soft); font-size:18px; }
   .body + .body{ margin-top:10px; }
   .body b{ color:var(--ink); font-weight:700; }
+
+  /* איך זה עובד: שלבים ממוספרים, וקו מנוקד שמחבר כל שלב לבא אחריו */
+  .path{ list-style:none; margin-top:22px; }
+  .path li{ position:relative; display:grid; grid-template-columns:40px 1fr; gap:14px; align-items:start; padding-bottom:38px; }
+  .path li:last-child{ padding-bottom:0; }
+  .path li:not(:last-child)::before{ content:""; position:absolute; top:46px; bottom:6px; inset-inline-start:18.5px;
+                                      border-inline-start:3px dotted rgba(34,184,255,.6); }
+  .path .step{ display:grid; place-items:center; width:40px; height:40px; border-radius:50%; font-weight:800; font-size:18px;
+                color:var(--bg); background:var(--a2); }
+  .path p{ padding-top:6px; font-weight:700; font-size:18px; line-height:1.4; }
+
+  /* למי זה מתאים ולמי לא: שתי רשימות, סימן לפני כל שורה */
+  .fit{ list-style:none; display:grid; gap:10px; margin-top:16px; }
+  .fit li{ position:relative; padding-inline-start:30px; font-size:18px; line-height:1.45; }
+  .fit li::before{ content:"\2713"; position:absolute; inset-inline-start:0; top:0; font-weight:800; color:var(--a2); }
+  .fit.no li{ color:var(--soft); }
+  .fit.no li::before{ content:"\2715"; color:var(--bad); }
 
   /* סיפורי הצלחה: סרטונים לאורך. בנייד נגללים הצידה, במחשב שלושה בשורה */
   .stories{ display:grid; grid-auto-flow:column; grid-auto-columns:62%; gap:12px; margin-top:18px; padding-bottom:6px;
@@ -199,9 +216,9 @@ fbq('init','3092602027607133');fbq('track','PageView');
 
     <!-- 1. כותרת ותת כותרת. במבנה של תמיר: למי זה מיועד, המשפט הראשי, ושורת "גם אם" -->
     <div class="hero">
-      <p class="pre">המסלול של מתן ותמיר לסוחרים שכבר למדו, ועדיין לא עקביים</p>
-      <h1>קודם הסוחר, <span class="hl">אחר כך הטכניקה.</span></h1>
-      <p class="paren">(גם אם כבר <u>עשית קורס</u>, ראית שעות ביוטיוב ואתה יודע לסמן גרף)</p>
+      <p class="pre">המסלול לסוחרים שרוצים להפוך את המסחר שלהם לעסק</p>
+      <h1>הגיע הזמן להפוך <span class="hl">את התחביב לעסק.</span></h1>
+      <p class="paren">(גם אם <u>עשית כבר קורס</u>, וגם אם אתה חושב שאתה יודע איך לסחור, אבל התוצאות מראות אחרת)</p>
     </div>
 
     <!-- 2. הסרטון. כשמוגדר MAIN_VIDEO בהגדרות שבתחתית הקובץ, הנגן מחליף את המסגרת הריקה -->
@@ -210,7 +227,18 @@ fbq('init','3092602027607133');fbq('track','PageView');
       <p class="vidslot">כאן ייכנס הסרטון של מתן ותמיר<span>סרטון לרוחב, כדקה וחצי</span></p>
     </div>
 
-    <!-- 3. שם, טלפון, כפתור. מתחת לכפתור שורת המקומות, כמו אצל תמיר -->
+    <!-- 3. איך זה עובד: ארבעה שלבים שקו מנוקד מחבר ביניהם, מהשארת הפרטים ועד הסוף -->
+    <section>
+      <h2>איך זה עובד בעצם?</h2>
+      <ol class="path">
+        <li><span class="step" aria-hidden="true">1</span><p>משאירים פרטים לשיחת התאמה</p></li>
+        <li><span class="step" aria-hidden="true">2</span><p>עולים לשיחת התאמה עם נציג מהצוות של מתן ותמיר, ובודקים שהתהליך באמת מתאים לך</p></li>
+        <li><span class="step" aria-hidden="true">3</span><p>מגיעים לתהליך ומיישמים את כל התוכן עם התמדה ותרגול</p></li>
+        <li><span class="step" aria-hidden="true">4</span><p>הופכים את המסחר לעסק, בלי לחץ ופחדים מיותרים</p></li>
+      </ol>
+    </section>
+
+    <!-- 4. שם, טלפון, כפתור. מתחת לכפתור שורת המקומות, כמו אצל תמיר -->
     <div class="formbox" id="lead-top" data-leadbox data-form-name="ראשון, מתחת לסרטון">
       <h2>מתחילים בשיחת התאמה.</h2>
       <p class="intro">משאירים שם וטלפון, ואחד מהיועצים שלנו ייצור איתך קשר.</p>
@@ -228,15 +256,25 @@ fbq('init','3092602027607133');fbq('track','PageView');
       <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
     </div>
 
-    <!-- 4. למי זה מתאים. אצל תמיר זה הבלוק שמתאר את הבעיה, מיד אחרי הטופס הראשון -->
+    <!-- 5. למי זה מתאים, ולמי לא. מיד אחרי הטופס הראשון -->
     <section>
-      <span class="eyebrow">למי זה מתאים</span>
-      <h2 class="long">למי שכבר למד, ועדיין לא עקבי.</h2>
-      <p class="body">למדת. עשית קורס, ראית שעות ביוטיוב, אתה יודע לסמן גרף. ועדיין: חודש ירוק, ואחריו חודש שמוחק אותו.</p>
-      <p class="body">המסלול לא מתאים לכל אחד, ולכן מתחילים בשיחת התאמה.</p>
+      <h2>למי זה מתאים?</h2>
+      <ul class="fit">
+        <li>לכל סוחר שלמד מסחר, שכבר סוחר כמה זמן.</li>
+        <li>לכל סוחר שסוחר כבר כמה זמן ולא מגיע לעקביות.</li>
+        <li>לכל הסוחרים ששורפים את התיקים שלהם.</li>
+        <li>לכל הסוחרים שאולי משכו כמה פעמים, אבל לא באמת מאמינים למשיכות שלהם.</li>
+        <li>לכל הסוחרים שחשבו לוותר אולי.</li>
+      </ul>
+      <h3>למי זה לא מתאים?</h3>
+      <ul class="fit no">
+        <li>זה לא מתאים לסוחרים שלא מיישמים.</li>
+        <li>זה לא מתאים למי שלא מאמין שהוא יכול להצליח בתחום הזה.</li>
+        <li>זה לא מתאים לסוחרים מהמרים.</li>
+      </ul>
     </section>
 
-    <!-- 5. סיפורי הצלחה. כשמוגדרים STORY_VIDEOS בהגדרות, הסרטונים מחליפים את המסגרות הריקות -->
+    <!-- 6. סיפורי הצלחה. כשמוגדרים STORY_VIDEOS בהגדרות, הסרטונים מחליפים את המסגרות הריקות -->
     <section class="wide">
       <span class="eyebrow">סיפורי הצלחה</span>
       <h2 class="long">סוחרים שעבדו עם מתן ועם תמיר מספרים.</h2>
@@ -250,7 +288,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
       <div class="stories hide" id="kenes-stories"></div>
     </section>
 
-    <!-- 6. טופס חוזר -->
+    <!-- 7. טופס חוזר -->
     <div class="formbox" id="lead-middle" data-leadbox data-form-name="שני, אחרי סיפורי ההצלחה">
       <h2>רוצה לבדוק אם זה מתאים לך?</h2>
       <p class="intro">משאירים שם וטלפון, ואחד מהיועצים שלנו ייצור איתך קשר.</p>
@@ -268,7 +306,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
       <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
     </div>
 
-    <!-- 7. מה הקמנו -->
+    <!-- 8. מה הקמנו -->
     <section>
       <span class="eyebrow">מה הקמנו</span>
       <h2 class="long">ראש בלי מבנה זה כאוס. מבנה בלי ראש זו תוכנית שאף אחד לא מבצע.</h2>
@@ -279,7 +317,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
       <a class="cta" href="#lead-top" data-to-form>לשריון שיחת התאמה</a>
     </section>
 
-    <!-- 8. מי אני: מתן. אצל תמיר זה הבלוק "למקרה שעדיין לא הכרנו" -->
+    <!-- 9. מי אני: מתן. אצל תמיר זה הבלוק "למקרה שעדיין לא הכרנו" -->
     <section>
       <span class="eyebrow">מי אני</span>
       <article class="person">
@@ -292,7 +330,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
       </article>
     </section>
 
-    <!-- 9. מי אני: תמיר -->
+    <!-- 10. מי אני: תמיר -->
     <section>
       <span class="eyebrow">מי אני</span>
       <article class="person">
@@ -306,7 +344,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
       <a class="cta" href="#lead-top" data-to-form>לשריון שיחת התאמה</a>
     </section>
 
-    <!-- 10. שאלות ותשובות, כמו "אתם שואלים, אני עונה" אצל תמיר. התשובות חוזרות רק על מה שכבר כתוב בדף -->
+    <!-- 11. שאלות ותשובות, כמו "אתם שואלים, אני עונה" אצל תמיר. התשובות חוזרות רק על מה שכבר כתוב בדף -->
     <section class="faq">
       <span class="eyebrow">שאלות ותשובות</span>
       <h2 class="long">אתם שואלים, אנחנו עונים.</h2>
@@ -324,7 +362,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
       </details>
     </section>
 
-    <!-- 11. טופס אחרון -->
+    <!-- 12. טופס אחרון -->
     <div class="formbox" id="lead-bottom" data-leadbox data-form-name="שלישי, בסוף הדף">
       <h2 data-after-start="מספר המקומות מוגבל.">המחזור נפתח ב-<bdi>11.01</bdi>. מספר המקומות מוגבל.</h2>
       <form class="leadform" novalidate>
