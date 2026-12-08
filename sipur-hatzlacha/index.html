@@ -244,7 +244,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
       <p class="intro">משאירים שם וטלפון, ואחד מהיועצים שלנו ייצור איתך קשר.</p>
       <form class="leadform" novalidate>
         <label class="f" for="top-name">שם מלא</label>
-        <input class="in" id="top-name" name="name" type="text" autocomplete="name" required>
+        <input class="in" id="top-name" name="name" type="text" autocomplete="name" maxlength="80" required>
         <label class="f" for="top-phone">טלפון</label>
         <input class="in" id="top-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -294,7 +294,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
       <p class="intro">משאירים שם וטלפון, ואחד מהיועצים שלנו ייצור איתך קשר.</p>
       <form class="leadform" novalidate>
         <label class="f" for="middle-name">שם מלא</label>
-        <input class="in" id="middle-name" name="name" type="text" autocomplete="name" required>
+        <input class="in" id="middle-name" name="name" type="text" autocomplete="name" maxlength="80" required>
         <label class="f" for="middle-phone">טלפון</label>
         <input class="in" id="middle-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -367,7 +367,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
       <h2 data-after-start="מספר המקומות מוגבל.">המחזור נפתח ב-<bdi>11.01</bdi>. מספר המקומות מוגבל.</h2>
       <form class="leadform" novalidate>
         <label class="f" for="bottom-name">שם מלא</label>
-        <input class="in" id="bottom-name" name="name" type="text" autocomplete="name" required>
+        <input class="in" id="bottom-name" name="name" type="text" autocomplete="name" maxlength="80" required>
         <label class="f" for="bottom-phone">טלפון</label>
         <input class="in" id="bottom-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -475,7 +475,12 @@ fbq('init','3092602027607133');fbq('track','PageView');
 (function(){
   // ==== הגדרות: כל מה שמשתנה בין מחזורים נמצא כאן ====
   var CYCLE_START   = new Date('2027-01-11T23:59:59+02:00'); // אחרי התאריך הזה הדף מפסיק לנקוב בו
-  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/mashiah459@gmail.com'; // אותו צינור לידים כמו שאר הדפים באתר
+  // הליד נשמר קודם במסד הנתונים, והשאלון נפתח רק אחרי שהשמירה הצליחה.
+  // המפתח הוא המפתח הציבורי של הדפדפן: הוא מריץ את submit_site_lead ולא יכול לעשות שום דבר אחר בטבלת הלידים.
+  var SAVE_ENDPOINT = 'https://tlrvrenvebekdvqnmyzg.supabase.co/rest/v1/rpc/submit_site_lead';
+  var SAVE_KEY      = 'sb_publishable_SEcX-BkIX9_VzdtEg2pTug_E2cUzESt';
+  var SAVE_TIMEOUT_MS = 12000;
+  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/mashiah459@gmail.com'; // מייל: התראה על ליד חדש, ותשובות השאלון
   var LEAD_SUBJECT  = 'דף נחיתה · סיפור הצלחה';
   var QUIZ_SUBJECT  = 'שאלון · סיפור הצלחה';
   var LEAD_TRACK    = 'sipur-hatzlacha-landing';
@@ -625,7 +630,24 @@ fbq('init','3092602027607133');fbq('track','PageView');
     if (title) title.focus({ preventScroll: true });
   }
 
-  // שליחה אחת לצינור הלידים, גם לפרטים וגם לשאלון. נכשלת בקול אם השרת לא אישר
+  // שמירת הליד במסד הנתונים. נכשלת בקול אם השרת לא אישר, או לא ענה בזמן
+  function saveLead(name, phone){
+    var controller = new AbortController();
+    var timer = setTimeout(function(){ controller.abort(); }, SAVE_TIMEOUT_MS);
+    return fetch(SAVE_ENDPOINT, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: { 'Content-Type': 'application/json', 'apikey': SAVE_KEY },
+      body: JSON.stringify({ p_name: name, p_phone: phone, p_track: LEAD_TRACK, p_source: source })
+    })
+    .then(function(res){ return res.ok ? res.json() : Promise.reject(new Error('status ' + res.status)); })
+    .then(function(data){
+      if (!data || data.ok !== true) throw new Error('lead was not saved');
+    })
+    .finally(function(){ clearTimeout(timer); });
+  }
+
+  // שליחה למייל: התראה על ליד חדש, ותשובות השאלון. נכשלת בקול אם השרת לא אישר
   function sendToInbox(payload){
     return fetch(LEAD_ENDPOINT, {
       method: 'POST',
@@ -669,12 +691,18 @@ fbq('init','3092602027607133');fbq('track','PageView');
       var eventId = 'SH_LP_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
       var registeredAt = new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' });
 
+      // המייל הוא התראה בלבד: הוא איטי ולא תמיד מגיע, ולכן שום דבר לא מחכה לו
       sendToInbox({
         _subject: LEAD_SUBJECT + ' · ' + source,
         'שם': name, 'טלפון': phone, 'מקור': source, 'נרשם בתאריך': registeredAt,
         'טופס': box.getAttribute('data-form-name'),
         track: LEAD_TRACK, event_id: eventId, _template: 'table'
       })
+      .catch(function(err){
+        console.warn('landing lead email alert failed', { source: source, eventId: eventId, error: String(err) });
+      });
+
+      saveLead(name, phone)
       .then(function(){
         if (window.fbq) fbq('track', 'Lead', { content_name: 'דף נחיתה סיפור הצלחה' }, { eventID: eventId });
         savedLead = { name: name, phone: phone };
