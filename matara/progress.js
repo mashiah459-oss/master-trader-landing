@@ -82,6 +82,8 @@
   function watchFormTyping() {
     var form = document.getElementById('lead');
     if (!form) return;
+    // Tapped a field but typed nothing is a different stop than never touching the form.
+    form.addEventListener('focusin', function () { step('form-focus'); }, { once: true });
     form.addEventListener('input', function () { step('form-typed'); }, { once: true });
   }
 
