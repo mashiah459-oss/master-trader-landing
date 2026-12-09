@@ -315,7 +315,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
 </head>
 <body data-view="landing">
 <p class="draftbar hide" id="draft-bar" role="note"></p>
-<p class="topline" data-after-start="מספר המקומות מוגבל">ההרשמה למחזור ינואר פתוחה · מתחילים ב-<bdi>11.01</bdi></p>
+<p class="topline">מספר המקומות מוגבל · שריינו שיחת התאמה עכשיו</p>
 
 <!-- כותרת עליונה של האתר: שם העסק, ניווט בין חלקי הדף, וכפתור לטופס -->
 <header class="site">
@@ -376,7 +376,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
             <button class="btn" type="submit">לשריון שיחת התאמה</button>
           </form>
           <div class="err hide" role="alert">הפרטים לא נשמרו. נסו שוב, או <a class="wa-link" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונרשום אותך ידנית.</div>
-          <p class="scarce" data-after-start="מספר המקומות מוגבל">מחזור ינואר נפתח ב-<bdi>11.01</bdi> · מספר המקומות מוגבל</p>
+          <p class="scarce">מספר המקומות מוגבל · השאירו פרטים עכשיו</p>
           <p class="fine">בלי תשלום ובלי התחייבות.</p>
           <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
         </div>
@@ -447,7 +447,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
               <button class="btn" type="submit">לשריון שיחת התאמה</button>
             </form>
             <div class="err hide" role="alert">הפרטים לא נשמרו. נסו שוב, או <a class="wa-link" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונרשום אותך ידנית.</div>
-            <p class="scarce" data-after-start="מספר המקומות מוגבל">מחזור ינואר נפתח ב-<bdi>11.01</bdi> · מספר המקומות מוגבל</p>
+            <p class="scarce">מספר המקומות מוגבל · השאירו פרטים עכשיו</p>
             <p class="fine">בלי תשלום ובלי התחייבות.</p>
             <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
           </div>
@@ -518,7 +518,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
         </details>
         <details>
           <summary>מתי מתחילים?</summary>
-          <p data-after-start="מספר המקומות מוגבל, ולכן מתחילים בהשארת פרטים.">מחזור ינואר נפתח ב-<bdi>11.01</bdi>. מספר המקומות מוגבל.</p>
+          <p>מספר המקומות מוגבל, ולכן מתחילים בהשארת פרטים.</p>
         </details>
       </div>
     </section>
@@ -527,7 +527,7 @@ fbq('init','3092602027607133');fbq('track','PageView');
     <section class="band final">
       <div class="wrap">
         <div class="formbox dark alone rv" id="lead-bottom" data-leadbox data-form-name="שלישי, בסוף הדף">
-          <h2 data-after-start="מספר המקומות מוגבל.">המחזור נפתח ב-<bdi>11.01</bdi>. מספר המקומות מוגבל.</h2>
+          <h2>מספר המקומות מוגבל. שריינו שיחת התאמה עכשיו.</h2>
           <form class="leadform" novalidate>
             <label class="f" for="bottom-name">שם מלא</label>
             <input class="in" id="bottom-name" name="name" type="text" autocomplete="name" maxlength="80" required>
@@ -652,7 +652,6 @@ fbq('init','3092602027607133');fbq('track','PageView');
 <script>
 (function(){
   // ==== הגדרות: כל מה שמשתנה בין מחזורים נמצא כאן ====
-  var CYCLE_START   = new Date('2027-01-11T23:59:59+02:00'); // אחרי התאריך הזה הדף מפסיק לנקוב בו
   // הליד נשמר קודם במסד הנתונים, והשאלון נפתח רק אחרי שהשמירה הצליחה.
   // המפתח הוא המפתח הציבורי של הדפדפן: הוא מריץ את submit_site_lead ולא יכול לעשות שום דבר אחר בטבלת הלידים.
   var SAVE_ENDPOINT = 'https://tlrvrenvebekdvqnmyzg.supabase.co/rest/v1/rpc/submit_site_lead';
@@ -732,10 +731,6 @@ fbq('init','3092602027607133');fbq('track','PageView');
     slot.removeAttribute('data-draft-slot');
   }
 
-  // הדף נוקב בתאריך רק כל עוד הוא לפנינו
-  if (Date.now() > CYCLE_START.getTime()) {
-    all('[data-after-start]').forEach(function(el){ el.textContent = el.getAttribute('data-after-start'); });
-  }
 
   if (MAIN_VIDEO) {
     var mainVideo = byId('main-video');
