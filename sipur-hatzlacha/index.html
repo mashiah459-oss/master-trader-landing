@@ -20,456 +20,634 @@
 fbq('init','3092602027607133');fbq('track','PageView');
 </script>
 
+<script>document.documentElement.classList.add('js');</script>
+
 <style>
-  /* שלושה מסכים בקובץ אחד: דף עם סרטון וטופס שחוזר, שאלון אחרי השארת הפרטים, ומסך תודה עם סרטון */
-  :root{ --bg:#000944; --bg2:#06125c; --ink:#f4f7ff; --soft:#b9c6ec; --a1:#3aa6f0; --a2:#22b8ff;
-          --line:rgba(185,198,236,.16); --card:rgba(244,247,255,.035); --bad:#ff8a8a; }
+  /* אתר בקובץ אחד, שלושה מסכים: האתר עצמו, שאלון אחרי השארת הפרטים, ומסך תודה עם סרטון.
+     אזורים כהים ובהירים מתחלפים. כל אזור קובע את צבעי הטקסט שלו דרך .light או .dark */
+  :root{ --navy:#000944; --deep:#00062e; --sky:#22b8ff; --paper:#f3f6fc;
+          --ink:#f4f7ff; --soft:#b9c6ec; --line:rgba(185,198,236,.2); --card:rgba(244,247,255,.05); --accent:#22b8ff; --bad:#ff8a8a;
+          --bar-h:60px; }
+  .light{ --ink:#060d3d; --soft:#434d7a; --line:rgba(0,9,68,.13); --card:#ffffff; --accent:#0b78c9; --bad:#c0392b; color:var(--ink); }
+  .dark{ --ink:#f4f7ff; --soft:#b9c6ec; --line:rgba(185,198,236,.2); --card:rgba(244,247,255,.05); --accent:#22b8ff; --bad:#ff8a8a; color:var(--ink); }
   *{ margin:0; padding:0; box-sizing:border-box; }
   html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
-  body{ background:var(--bg); color:var(--ink); font-family:'Open Sans',system-ui,sans-serif; font-stretch:75%;
+  body{ background:var(--navy); color:var(--ink); font-family:'Open Sans',system-ui,sans-serif; font-stretch:75%;
          font-variation-settings:'wdth' 75; font-size:18px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
   bdi,[dir=ltr]{ unicode-bidi:isolate; }
   .hide{ display:none !important; }
-  .page{ position:relative; max-width:620px; margin:0 auto; padding:max(28px, env(safe-area-inset-top)) 22px 40px; isolation:isolate; }
-
-  .fx{ position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
-  .inf{ position:absolute; top:40px; left:50%; width:min(980px,190vw); transform:translateX(-50%); opacity:.07; }
-  .inf path{ fill:none; stroke:var(--a2); stroke-width:10; }
-  body::before{ content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
-     background:radial-gradient(90% 50% at 50% 0%, rgba(34,184,255,.16), transparent 70%), linear-gradient(180deg, #000a4f 0%, var(--bg) 60%); }
+  .wrap{ width:min(1120px, 100% - 44px); margin-inline:auto; }
+  .wrap.narrow{ width:min(760px, 100% - 44px); }
+  [id]{ scroll-margin-top:calc(var(--bar-h) + 14px); }
 
   /* פס טיוטה: מופיע רק כשחסר בדף נכס */
-  .draftbar{ margin:0 auto 18px; padding:9px 14px; border-radius:10px; text-align:center; font-size:14.5px; font-weight:700;
-              color:#2b1700; background:#ffcf6b; }
+  .draftbar{ padding:9px 14px; text-align:center; font-size:14.5px; font-weight:700; color:#2b1700; background:#ffcf6b; }
+  /* שורת ההודעה שמעל הכותרת העליונה */
+  .topline{ padding:8px 16px; text-align:center; font-weight:800; font-size:14.5px; line-height:1.3; color:var(--navy); background:var(--sky); }
 
-  header{ text-align:center; }
-  .logo{ display:block; width:min(260px, 68vw); height:auto; margin:6px auto 0; }
-  .logo.sm{ width:min(190px, 52vw); }
+  /* כותרת עליונה שנשארת בראש המסך: לוגו, ניווט וכפתור */
+  .site{ position:sticky; top:0; z-index:20; background:rgba(0,9,68,.84); border-bottom:1px solid rgba(255,255,255,.1);
+          -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px); }
+  .bar{ display:flex; align-items:center; justify-content:space-between; gap:16px; height:var(--bar-h); }
+  .brand{ display:block; flex:none; border-radius:6px; }
+  .logo{ display:block; width:auto; height:24px; }
+  .nav{ display:none; }
+  .nav a{ position:relative; padding:6px 0; font-weight:700; font-size:16px; color:var(--soft); text-decoration:none; transition:color .2s ease; }
+  .nav a::after{ content:""; position:absolute; inset-inline:0; bottom:0; height:2px; background:var(--sky); transform:scaleX(0); transition:transform .25s ease; }
+  .nav a:hover{ color:var(--ink); }
+  .nav a:hover::after{ transform:scaleX(1); }
+  .navcta{ flex:none; padding:8px 14px; border-radius:999px; font-weight:800; font-size:15px; line-height:1.25; text-decoration:none;
+            color:var(--navy); background:var(--sky); }
+  /* בשאלון ובמסך התודה נשאר רק הלוגו */
+  body:not([data-view=landing]) .nav, body:not([data-view=landing]) .navcta, body:not([data-view=landing]) .topline{ display:none; }
+  body:not([data-view=landing]) .bar{ justify-content:center; }
 
-  /* כותרת: למי זה, המשפט הראשי, ו"גם אם" */
-  .hero{ margin-top:30px; text-align:center; }
+  /* פתיחה: צילום האולם מהכנס מתחת לשכבת נייבי, ומעליו הכותרת והסרטון */
+  /* z-index: הסרטון יורד אל האזור הבא, ולכן הפתיחה כולה צריכה לעמוד מעליו */
+  .hero{ position:relative; z-index:1; isolation:isolate; padding:40px 0 0; text-align:center; }
+  .hero::before{ content:""; position:absolute; inset:0; z-index:-2; background:var(--navy) url(img/hall-stage.jpg) center 20%/cover no-repeat; }
+  .hero::after{ content:""; position:absolute; inset:0; z-index:-1;
+                 background:linear-gradient(180deg, rgba(0,9,68,.62) 0%, rgba(0,9,68,.8) 48%, var(--navy) 100%); }
+  .intro{ text-align:center; }
   .pre{ display:inline-block; font-weight:700; font-size:15.5px; line-height:1.35; color:var(--ink);
-         padding:7px 14px; border:1px solid rgba(34,184,255,.45); border-radius:12px; background:rgba(34,184,255,.1); }
-  h1{ margin-top:18px; font-weight:800; font-size:clamp(38px, 11vw, 60px); line-height:1.12; letter-spacing:-.5px;
-       animation:in .9s cubic-bezier(.2,.7,.2,1) both; }
+         padding:7px 16px; border:1px solid rgba(255,255,255,.28); border-radius:999px; background:rgba(255,255,255,.09); }
+  h1{ margin-top:18px; font-weight:800; font-size:clamp(38px, 10.4vw, 76px); line-height:1.08; letter-spacing:-.6px; }
   /* החלק המודגש נשאר שלם בשורה אחת, כדי שהרקע שלו לא יישבר לשתי קוביות */
-  h1 .hl{ display:inline-block; padding:0 .16em; border-radius:10px; color:var(--bg); background:var(--a2); }
-  h1, .pre, .paren, .lead{ text-wrap:balance; }
+  h1 .hl{ display:inline-block; padding:0 .16em; border-radius:12px; color:var(--navy); background:var(--sky); }
+  h1, .pre, .paren, .lead, h2, h3{ text-wrap:balance; }
   h1:focus{ outline:none; }
-  @keyframes in{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
-  .paren{ margin-top:16px; font-size:clamp(16.5px, 4.6vw, 19px); color:var(--soft); }
+  .paren{ margin-top:16px; font-size:clamp(16.5px, 4.6vw, 20px); color:var(--soft); }
   .paren u{ color:var(--ink); font-weight:700; text-underline-offset:4px; }
   .lead{ margin-top:14px; font-size:clamp(18px, 5vw, 21px); color:var(--soft); }
-  .lead.sm{ font-size:18px; }
+  /* הכותרת נכנסת בזה אחר זה כשהדף נטען */
+  .hero .pre, .hero h1, .hero .paren, .hero .watch, .hero .vidmain{ animation:in .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero h1{ animation-delay:.08s; } .hero .paren{ animation-delay:.16s; } .hero .watch{ animation-delay:.24s; } .hero .vidmain{ animation-delay:.32s; }
+  @keyframes in{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
 
   /* סרטון */
-  .watch{ display:flex; width:fit-content; align-items:center; gap:8px; margin:26px auto 0; padding:7px 15px; border-radius:999px;
-           font-weight:800; font-size:16px; color:var(--bg); background:var(--ink); }
+  .watch{ display:flex; width:fit-content; align-items:center; gap:8px; margin:28px auto 0; padding:7px 16px; border-radius:999px;
+           font-weight:800; font-size:16px; color:var(--navy); background:var(--ink); }
   .watch svg{ width:13px; height:13px; fill:currentColor; }
-  .vid{ position:relative; margin-top:16px; aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#000; }
+  .vid{ position:relative; margin-top:16px; aspect-ratio:16/9; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#000; }
   .vid iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .vidmain{ margin-top:12px; border-color:rgba(34,184,255,.4); border-radius:18px; box-shadow:0 18px 60px rgba(0,0,0,.35); }
+  .vidmain{ width:min(900px, 100%); margin:14px auto 0; border-radius:20px; border-color:rgba(255,255,255,.22);
+             box-shadow:0 0 0 7px rgba(255,255,255,.06), 0 36px 80px rgba(0,3,30,.6), 0 24px 70px rgba(34,184,255,.22); }
+  /* הסרטון יורד מעבר לקצה האזור הכהה, אל האזור הבהיר שאחריו */
+  .hero .vidmain{ z-index:2; margin-bottom:-52px; }
   /* מקום הסרטון עד שהסרטון הערוך מגיע */
-  .vidmain.empty, .story.empty{ display:grid; place-items:center; background:rgba(0,9,68,.55); border:1.5px dashed rgba(34,184,255,.6); box-shadow:none; }
-  .vidslot{ padding:16px; text-align:center; font-weight:700; font-size:17px; color:var(--soft); }
+  .vidmain.empty, .story.empty{ display:grid; place-items:center; background:rgba(0,9,68,.78); border:1.5px dashed rgba(34,184,255,.6); box-shadow:none; }
+  .vidslot{ padding:16px; text-align:center; font-weight:700; font-size:17px; color:#b9c6ec; }
   .vidslot span{ display:block; margin-top:4px; font-weight:400; font-size:14.5px; opacity:.8; }
-  .vidcap{ margin-top:10px; font-size:15.5px; color:var(--soft); }
+  .vidcap{ margin-top:12px; text-align:center; font-size:15.5px; color:var(--soft); }
 
-  /* טופס */
-  .formbox{ margin-top:28px; border:1px solid rgba(34,184,255,.4); border-radius:20px; padding:22px 20px 20px;
-             background:linear-gradient(160deg, rgba(34,184,255,.12), rgba(34,184,255,.02)); scroll-margin-top:16px; }
-  .formbox h2{ font-weight:800; font-size:clamp(22px, 6.2vw, 27px); line-height:1.2; }
-  .formbox .intro{ margin-top:8px; font-size:16.5px; color:var(--soft); }
+  /* אזורים */
+  .band{ position:relative; padding:60px 0; }
+  .band.light{ background:var(--paper); }
+  .band.white{ background:#fff; }
+  .band.afterhero{ padding-top:104px; }
+  .band.inner{ min-height:72vh; padding-top:36px; }
+  .eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:12px; font-weight:800; font-size:15px; color:var(--accent); }
+  .eyebrow::before{ content:""; flex:none; width:26px; height:3px; border-radius:2px; background:currentColor; }
+  .band h2{ font-weight:800; font-size:clamp(28px, 7.4vw, 44px); line-height:1.1; letter-spacing:-.3px; }
+  .band h2.long{ font-size:clamp(24px, 6.4vw, 38px); line-height:1.18; }
+  .band h3{ margin-top:44px; font-weight:800; font-size:clamp(22px, 5.8vw, 30px); line-height:1.2; }
+  .body{ margin-top:14px; color:var(--soft); font-size:18.5px; }
+  .body + .body{ margin-top:10px; }
+  .body b{ color:var(--ink); font-weight:700; }
+
+  /* איך זה עובד: שלבים ממוספרים, וקו מנוקד שמחבר כל שלב לבא אחריו. במחשב הטופס עומד לצדם */
+  .start{ display:grid; gap:40px; }
+  .path{ list-style:none; margin-top:26px; }
+  .path li{ position:relative; display:grid; grid-template-columns:46px 1fr; gap:16px; align-items:start; padding-bottom:34px; }
+  .path li:last-child{ padding-bottom:0; }
+  .path li:not(:last-child)::before{ content:""; position:absolute; top:54px; bottom:8px; inset-inline-start:21.5px;
+                                      border-inline-start:3px dotted var(--accent); opacity:.55; }
+  .path .step{ display:grid; place-items:center; width:46px; height:46px; border-radius:50%; font-weight:800; font-size:20px;
+                color:#fff; background:var(--navy); box-shadow:0 0 0 5px rgba(34,184,255,.24); }
+  .path p{ padding-top:9px; font-weight:700; font-size:19px; line-height:1.4; }
+
+  /* טופס: תמיד לוח כהה, גם באזור בהיר */
+  .formbox{ position:relative; overflow:hidden; border-radius:24px; padding:28px 22px 22px; border:1px solid rgba(34,184,255,.38);
+             background:linear-gradient(160deg, #0a1f86 0%, #000944 68%); box-shadow:0 28px 64px rgba(0,9,68,.34); }
+  .formbox::before{ content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--sky); }
+  .band .formbox h2{ font-size:clamp(23px, 6.2vw, 30px); line-height:1.18; letter-spacing:0; }
+  .formbox .intro-line{ margin-top:8px; font-size:17px; color:var(--soft); }
   label.f{ display:block; margin-top:16px; font-weight:700; font-size:15px; color:var(--soft); }
+  .formbox form > label.f:first-child{ margin-top:18px; }
   .in{ display:block; width:100%; margin-top:6px; padding:14px 16px; border-radius:12px; border:1.5px solid var(--line);
-        background:rgba(0,9,68,.55); color:var(--ink); font:inherit; font-size:18px; outline:none; }
+        background:rgba(0,6,46,.6); color:var(--ink); font:inherit; font-size:18px; outline:none; }
   textarea.in{ min-height:96px; resize:vertical; line-height:1.45; }
-  .in:focus{ border-color:var(--a2); box-shadow:0 0 0 3px rgba(34,184,255,.22); }
+  .in:focus{ border-color:var(--sky); box-shadow:0 0 0 3px rgba(34,184,255,.22); }
   .in.bad{ border-color:var(--bad); }
   input.in[type=tel]{ direction:ltr; text-align:right; }
   /* מלכודת בוטים. בלי היסט שלילי: בדף מימין לשמאל הוא פותח גלילה אופקית */
   .hp{ position:absolute; width:1px; height:1px; padding:0; border:0; opacity:0; clip-path:inset(50%); pointer-events:none; }
-  .btn{ display:block; width:100%; margin-top:20px; padding:16px 18px; border:0; border-radius:14px; cursor:pointer;
-         font:inherit; font-weight:800; font-size:20px; color:var(--bg); background:var(--a2);
-         box-shadow:0 10px 34px rgba(34,184,255,.35); transition:transform .15s ease, opacity .15s ease; }
+  .btn{ position:relative; overflow:hidden; display:block; width:100%; margin-top:20px; padding:16px 18px; border:0; border-radius:14px; cursor:pointer;
+         font:inherit; font-weight:800; font-size:20px; color:var(--navy); background:var(--sky);
+         box-shadow:0 10px 30px rgba(34,184,255,.38); transition:transform .15s ease, opacity .15s ease; }
+  /* ברק שחולף על הכפתור הראשי */
+  .btn::after{ content:""; position:absolute; top:0; bottom:0; left:0; width:45%; pointer-events:none;
+                background:linear-gradient(105deg, transparent, rgba(255,255,255,.6), transparent);
+                transform:translateX(-160%) skewX(-18deg); animation:sheen 5.5s ease-in-out infinite; }
+  @keyframes sheen{ 0%, 64%{ transform:translateX(-160%) skewX(-18deg); } 100%{ transform:translateX(360%) skewX(-18deg); } }
   .btn:active{ transform:translateY(1px); }
   .btn[disabled]{ opacity:.6; cursor:default; }
-  .btn:focus-visible, a:focus-visible, .skip:focus-visible, summary:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
-  .scarce{ margin-top:14px; text-align:center; font-weight:800; font-size:17px; color:var(--a2); }
+  .btn:focus-visible, a:focus-visible, .skip:focus-visible, summary:focus-visible, .rail-btn:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; }
+  .scarce{ margin-top:14px; text-align:center; font-weight:800; font-size:17px; color:var(--sky); }
   .fine{ margin-top:8px; font-size:15.5px; color:var(--soft); text-align:center; }
-  .consent{ margin-top:10px; font-size:13px; color:var(--soft); opacity:.75; text-align:center; }
+  .consent{ margin-top:10px; font-size:13px; color:var(--soft); opacity:.78; text-align:center; }
   .consent a{ color:inherit; }
   .err{ margin-top:14px; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,138,138,.5); background:rgba(255,138,138,.08); font-size:16px; }
-  .err a{ color:var(--a2); font-weight:700; }
+  .err a{ color:var(--sky); font-weight:700; }
+  .formbox.alone{ width:min(560px, 100%); margin-inline:auto; }
+  .formbox.wide{ margin-top:52px; }
 
-  section{ margin-top:56px; }
-  .eyebrow{ display:block; font-weight:700; font-size:15px; color:var(--a1); margin-bottom:10px; }
-  section > h2{ font-weight:800; font-size:clamp(26px, 7.4vw, 34px); line-height:1.1; }
-  section > h2.long{ font-size:clamp(23px, 6.5vw, 30px); line-height:1.2; }
-  .body{ margin-top:14px; color:var(--soft); font-size:18px; }
-  .body + .body{ margin-top:10px; }
-  .body b{ color:var(--ink); font-weight:700; }
-
-  /* איך זה עובד: שלבים ממוספרים, וקו מנוקד שמחבר כל שלב לבא אחריו */
-  .path{ list-style:none; margin-top:22px; }
-  .path li{ position:relative; display:grid; grid-template-columns:40px 1fr; gap:14px; align-items:start; padding-bottom:38px; }
-  .path li:last-child{ padding-bottom:0; }
-  .path li:not(:last-child)::before{ content:""; position:absolute; top:46px; bottom:6px; inset-inline-start:18.5px;
-                                      border-inline-start:3px dotted rgba(34,184,255,.6); }
-  .path .step{ display:grid; place-items:center; width:40px; height:40px; border-radius:50%; font-weight:800; font-size:18px;
-                color:var(--bg); background:var(--a2); }
-  .path p{ padding-top:6px; font-weight:700; font-size:18px; line-height:1.4; }
-
-  /* למי זה מתאים ולמי לא: שתי רשימות, סימן לפני כל שורה */
-  .fit{ list-style:none; display:grid; gap:10px; margin-top:16px; }
-  .fit li{ position:relative; padding-inline-start:30px; font-size:18px; line-height:1.45; }
-  .fit li::before{ content:"\2713"; position:absolute; inset-inline-start:0; top:0; font-weight:800; color:var(--a2); }
+  /* למי זה מתאים ולמי לא: שני לוחות, סימן לפני כל שורה */
+  .fx{ position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .inf{ position:absolute; top:50%; left:50%; width:min(1100px, 210vw); transform:translate(-50%, -50%); opacity:.06; }
+  .inf path{ fill:none; stroke:var(--sky); stroke-width:10; }
+  .fitgrid{ position:relative; z-index:1; display:grid; gap:18px; }
+  .fitcard{ padding:26px 22px; border-radius:22px; border:1px solid var(--line); background:var(--card); }
+  .fitcard.yes{ border-color:rgba(34,184,255,.42); background:linear-gradient(160deg, rgba(34,184,255,.15), rgba(34,184,255,.03)); }
+  .band .fitcard h2, .band .fitcard h3{ margin-top:0; font-size:clamp(24px, 6.4vw, 32px); line-height:1.15; letter-spacing:0; }
+  .fit{ list-style:none; display:grid; gap:13px; margin-top:18px; }
+  .fit li{ position:relative; padding-inline-start:36px; font-size:18px; line-height:1.45; }
+  .fit li::before{ content:"\2713"; position:absolute; inset-inline-start:0; top:1px; display:grid; place-items:center; width:24px; height:24px;
+                    border-radius:50%; font-size:14px; font-weight:800; line-height:1; color:var(--navy); background:var(--sky); }
   .fit.no li{ color:var(--soft); }
-  .fit.no li::before{ content:"\2715"; color:var(--bad); }
+  .fit.no li::before{ content:"\2715"; font-size:11px; color:var(--bad); background:none; border:1.5px solid currentColor; }
 
-  /* סיפורי הצלחה: סרטונים לאורך. בנייד נגללים הצידה, במחשב שלושה בשורה */
-  .stories{ display:grid; grid-auto-flow:column; grid-auto-columns:62%; gap:12px; margin-top:18px; padding-bottom:6px;
-             overflow-x:auto; scroll-snap-type:x mandatory; }
-  .story{ position:relative; aspect-ratio:9/16; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#000; scroll-snap-align:start; }
+  /* סיפורי הצלחה: סרטונים לאורך בפס שנגלל הצידה. במחשב שני כפתורים מגלגלים אותו */
+  .rail{ position:relative; margin-top:22px; }
+  .stories{ display:grid; grid-auto-flow:column; grid-auto-columns:62%; gap:14px; padding:4px 2px 18px; overflow-x:auto;
+             scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .stories::-webkit-scrollbar{ display:none; }
+  .story{ position:relative; aspect-ratio:9/16; border-radius:16px; overflow:hidden; background:#000; scroll-snap-align:start;
+           box-shadow:0 14px 30px rgba(0,9,68,.22); }
   .story iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-  section > h3{ margin-top:38px; font-weight:800; font-size:clamp(20px, 5.6vw, 25px); line-height:1.2; }
+  .rail-btn{ display:none; }
+
+  /* מה הקמנו: טקסט וצילום */
+  .built{ display:grid; }
+  .built-pic{ position:relative; isolation:isolate; margin-top:24px; }
+  .built-pic::before{ content:""; position:absolute; z-index:-1; inset:12px 12px -12px -12px; border:2px solid rgba(34,184,255,.45); border-radius:22px; }
+  .shot{ display:block; width:100%; height:auto; border-radius:20px; box-shadow:0 30px 64px rgba(0,3,30,.55); }
+  .cap{ margin-top:24px; font-size:15px; color:var(--soft); }
 
   /* מי אני */
+  .people{ display:grid; gap:30px; }
+  .who{ display:flex; flex-direction:column; }
+  .who .person{ flex:1; }
   .person{ display:grid; grid-template-columns:128px 1fr; gap:16px; align-items:center; padding:14px;
-            border:1px solid var(--line); border-radius:18px; background:var(--card); }
-  .person img{ display:block; width:128px; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:12px; }
-  .person h2{ font-weight:800; font-size:clamp(24px, 6.8vw, 30px); line-height:1.1; }
-  .person .role{ display:block; margin-top:3px; font-weight:700; font-size:15px; color:var(--a2); }
+            border:1px solid var(--line); border-radius:20px; background:var(--card); box-shadow:0 18px 44px rgba(0,9,68,.08); }
+  .person img{ display:block; width:128px; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:14px; }
+  .band .person h2{ font-size:clamp(24px, 6.8vw, 30px); line-height:1.1; letter-spacing:0; }
+  .person .role{ display:block; margin-top:3px; font-weight:700; font-size:15px; color:var(--accent); }
   .person p{ margin-top:8px; color:var(--soft); font-size:16.5px; line-height:1.5; }
 
-  /* תמונה בתוך בלוק */
-  .shot{ display:block; width:100%; height:auto; margin-top:20px; border-radius:16px; border:1px solid var(--line); }
-  .cap{ margin-top:10px; font-size:15px; color:var(--soft); }
-
   /* כפתור שמחזיר לטופס, אחרי כל בלוק */
-  .cta{ display:block; margin-top:22px; padding:14px 18px; border-radius:14px; text-align:center; text-decoration:none;
-         font-weight:800; font-size:18px; color:var(--a2); border:1.5px solid rgba(34,184,255,.55); background:rgba(34,184,255,.06); }
+  .cta{ display:flex; width:fit-content; align-items:center; gap:10px; margin:30px auto 0; padding:13px 26px; border-radius:999px;
+         text-decoration:none; font-weight:800; font-size:18px; color:var(--accent); border:2px solid currentColor;
+         transition:background .2s ease, color .2s ease; }
+  .cta::after{ content:"\2190"; font-weight:700; }
+  .cta:hover{ color:var(--navy); background:var(--sky); border-color:var(--sky); }
 
-  /* שאלות ותשובות */
-  .faq details{ margin-top:10px; padding:0 16px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
-  .faq details:first-of-type{ margin-top:18px; }
-  .faq summary{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:15px 0; cursor:pointer; list-style:none;
-                 font-weight:800; font-size:18px; }
+  /* שאלות ותשובות: שורות עם קו דק ביניהן */
+  .faq details{ border-bottom:1px solid var(--line); }
+  .faq details:first-of-type{ margin-top:24px; border-top:1px solid var(--line); }
+  .faq summary{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:20px 2px; cursor:pointer; list-style:none;
+                 font-weight:800; font-size:clamp(18px, 5vw, 21px); }
   .faq summary::-webkit-details-marker{ display:none; }
-  .faq summary::after{ content:"+"; flex:none; font-size:24px; line-height:1; color:var(--a2); }
+  .faq summary::after{ content:"+"; flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:50%;
+                        font-size:22px; font-weight:700; line-height:1; color:var(--accent); border:1.5px solid currentColor; }
   .faq details[open] summary::after{ content:"\2212"; }
-  .faq details p{ padding-bottom:16px; color:var(--soft); font-size:17px; }
+  .faq details p{ padding:0 2px 20px; color:var(--soft); font-size:17.5px; }
+
+  /* הטופס האחרון: המבט מהבמה אל האולם */
+  .final{ isolation:isolate; }
+  .final::before{ content:""; position:absolute; inset:0; z-index:-2; background:var(--navy) url(img/hall-view.jpg) center 35%/cover no-repeat; }
+  .final::after{ content:""; position:absolute; inset:0; z-index:-1;
+                  background:linear-gradient(180deg, rgba(0,9,68,.9) 0%, rgba(0,9,68,.74) 50%, rgba(0,6,46,.96) 100%); }
 
   /* השאלון */
+  .quizwrap{ margin-top:28px; }
   .quiz-q{ margin-top:26px; border:0; }
+  .quiz-q:first-child{ margin-top:6px; }
   .quiz-q legend{ padding:0; font-weight:800; font-size:19px; line-height:1.3; }
   .opts{ display:grid; gap:8px; margin-top:10px; }
   .opt{ position:relative; display:block; }
   .opt input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
-  .opt span{ display:block; padding:13px 16px; border:1.5px solid var(--line); border-radius:12px; background:rgba(0,9,68,.55); font-size:17px; }
-  .opt input:checked + span{ border-color:var(--a2); background:rgba(34,184,255,.14); font-weight:700; }
+  .opt span{ display:block; padding:13px 16px; border:1.5px solid var(--line); border-radius:12px; background:rgba(0,6,46,.6); font-size:17px; }
+  .opt input:checked + span{ border-color:var(--sky); background:rgba(34,184,255,.16); font-weight:700; }
   .opt input:focus-visible + span{ outline:3px solid var(--ink); outline-offset:2px; }
   .skip{ display:block; width:100%; margin-top:14px; padding:8px; border:0; background:none; cursor:pointer;
           font:inherit; font-size:16px; color:var(--soft); text-decoration:underline; text-underline-offset:3px; }
 
   /* מסך התודה */
-  .ok{ font-weight:800; font-size:clamp(34px, 10vw, 52px); line-height:1.1; }
-  .ok span{ color:var(--a2); }
+  .ok span{ color:var(--sky); }
   .more{ display:grid; gap:14px; margin-top:16px; }
   .more .vid{ margin-top:0; }
+  .moreblock{ margin-top:48px; }
 
-  footer{ margin-top:56px; text-align:center; }
+  footer{ padding:48px 0 max(34px, env(safe-area-inset-bottom)); text-align:center; background:var(--deep); border-top:1px solid rgba(255,255,255,.09); }
+  body[data-view=quiz] footer{ display:none; }
   .sig{ font-weight:800; font-size:clamp(30px, 9vw, 40px); line-height:1; }
-  .sig span{ color:var(--a2); }
+  .sig span{ color:var(--sky); }
   .contact{ margin-top:14px; color:var(--soft); font-size:17px; }
-  .contact .tel{ display:inline-block; margin-top:6px; font-weight:800; font-size:24px; color:var(--a2); text-decoration:none; letter-spacing:.5px; }
-  .legal{ margin-top:34px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--soft); opacity:.7; }
+  .contact .tel{ display:inline-block; margin-top:6px; font-weight:800; font-size:24px; color:var(--sky); text-decoration:none; letter-spacing:.5px; }
+  .legal{ width:min(700px, 100%); margin:34px auto 0; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--soft); opacity:.78; }
+  .legal a{ color:inherit; }
 
-  @media (min-width:760px){
-    .page{ max-width:720px; padding-top:48px; }
-    .person{ grid-template-columns:190px 1fr; gap:24px; padding:18px; }
-    .person img{ width:190px; }
-    .person p{ font-size:18px; }
-    .stories{ grid-auto-flow:row; grid-template-columns:repeat(3, 1fr); overflow:visible; }
+  /* בלוקים נכנסים בעדינות כשמגיעים אליהם בגלילה */
+  .js .rv{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .rv.shown{ opacity:1; transform:none; }
+
+  @media (min-width:600px){
+    .stories{ grid-auto-columns:calc((100% - 28px) / 3); }
     .more{ grid-template-columns:1fr 1fr; }
   }
-  /* במחשב הכותרת והסרטון רחבים, כמו בדף של תמיר, והטקסט נשאר בעמודה נוחה לקריאה */
-  @media (min-width:960px){
-    .page{ max-width:900px; }
-    section, .formbox, footer, .quizwrap{ max-width:700px; margin-inline:auto; }
-    section.wide{ max-width:none; }
-    .stories{ grid-template-columns:repeat(4, 1fr); }
+  @media (min-width:760px){
+    .person{ grid-template-columns:170px 1fr; gap:22px; padding:18px; }
+    .person img{ width:170px; }
+    .person p{ font-size:17.5px; }
+    .formbox{ padding:34px 32px 28px; }
   }
-  @media (prefers-reduced-motion: reduce){ h1{ animation:none; } html{ scroll-behavior:auto; } }
+  @media (min-width:960px){
+    :root{ --bar-h:72px; }
+    .logo{ height:30px; }
+    .nav{ display:flex; gap:30px; }
+    .navcta{ padding:11px 22px; font-size:16px; }
+    .hero{ padding-top:64px; }
+    .hero .vidmain{ margin-bottom:-120px; }
+    .band{ padding:96px 0; }
+    .band.afterhero{ padding-top:200px; }
+    .band.inner{ padding-top:56px; }
+    .start{ grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+    .path p{ font-size:20px; }
+    .fitgrid{ grid-template-columns:1.15fr .85fr; gap:24px; align-items:start; }
+    .fitcard{ padding:36px 34px; }
+    .stories{ grid-auto-columns:calc((100% - 56px) / 5); }
+    /* שני העמודים של טופס רחב: מה אומרים, ומה ממלאים */
+    .formbox.wide{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:44px 48px; }
+    .formbox.wide .fb-do form > label.f:first-child{ margin-top:0; }
+    .built{ grid-template-columns:1fr 1fr; column-gap:72px; grid-template-areas:"txt pic" "cta pic"; }
+    .built-txt{ grid-area:txt; align-self:end; }
+    .built-pic{ grid-area:pic; align-self:center; margin-top:0; }
+    .built .cta{ grid-area:cta; align-self:start; margin-inline:0; }
+    .people{ grid-template-columns:1fr 1fr; gap:28px; }
+  }
+  @media (min-width:960px) and (hover:hover){
+    .rail-btn{ position:absolute; top:50%; z-index:2; display:grid; place-items:center; width:46px; height:46px; margin-top:-32px;
+                border:0; border-radius:50%; cursor:pointer; color:#fff; background:var(--navy); box-shadow:0 10px 26px rgba(0,9,68,.35);
+                transition:opacity .2s ease, transform .2s ease; }
+    .rail-btn svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+    .rail-btn.prev{ inset-inline-start:-23px; }
+    .rail-btn.next{ inset-inline-end:-23px; }
+    .rail-btn:hover{ transform:scale(1.08); }
+    .rail-btn[disabled]{ opacity:0; pointer-events:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .hero .pre, .hero h1, .hero .paren, .hero .watch, .hero .vidmain, .btn::after{ animation:none; }
+    .js .rv{ opacity:1; transform:none; transition:none; }
+  }
 </style>
 </head>
-<body>
-<main class="page">
-  <div class="fx" aria-hidden="true"><svg class="inf" viewBox="0 0 400 200"><path d="M200,100 C160,40 70,40 70,100 C70,160 160,160 200,100 C240,40 330,40 330,100 C330,160 240,160 200,100 Z"/></svg></div>
-  <p class="draftbar hide" id="draft-bar" role="note"></p>
+<body data-view="landing">
+<p class="draftbar hide" id="draft-bar" role="note"></p>
+<p class="topline" data-after-start="מספר המקומות מוגבל">ההרשמה למחזור ינואר פתוחה · מתחילים ב-<bdi>11.01</bdi></p>
 
-  <!-- ================= מסך 1: דף הנחיתה ================= -->
+<!-- כותרת עליונה של האתר: שם העסק, ניווט בין חלקי הדף, וכפתור לטופס -->
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="לראש האתר"><img class="logo" src="logo.png" alt="סיפור הצלחה" width="2080" height="368"></a>
+    <nav class="nav" aria-label="ניווט באתר">
+      <a href="#how">איך זה עובד</a>
+      <a href="#fit">למי זה מתאים</a>
+      <a href="#stories-block">סיפורי הצלחה</a>
+      <a href="#about">מי אנחנו</a>
+      <a href="#faq">שאלות ותשובות</a>
+    </nav>
+    <a class="navcta" href="#lead-top" data-to-form>לשריון שיחת התאמה</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= מסך 1: האתר ================= -->
   <div id="view-landing">
-    <header>
-      <img class="logo" src="logo.png" alt="סיפור הצלחה" width="2080" height="368">
-    </header>
 
-    <!-- 1. כותרת ותת כותרת. במבנה של תמיר: למי זה מיועד, המשפט הראשי, ושורת "גם אם" -->
-    <div class="hero">
-      <p class="pre">המסלול לסוחרים שרוצים להפוך את המסחר שלהם לעסק</p>
-      <h1>הגיע הזמן להפוך <span class="hl">את התחביב לעסק.</span></h1>
-      <p class="paren">(גם אם <u>עשית כבר קורס</u>, וגם אם אתה חושב שאתה יודע איך לסחור, אבל התוצאות מראות אחרת)</p>
-    </div>
+    <!-- 1. כותרת ותת כותרת, ומתחתן הסרטון. למי זה מיועד, המשפט הראשי, ושורת "גם אם" -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="pre">המסלול לסוחרים שרוצים להפוך את המסחר שלהם לעסק</p>
+        <h1>הגיע הזמן להפוך <span class="hl">את התחביב לעסק.</span></h1>
+        <p class="paren">(גם אם <u>עשית כבר קורס</u>, וגם אם אתה חושב שאתה יודע איך לסחור, אבל התוצאות מראות אחרת)</p>
 
-    <!-- 2. הסרטון. כשמוגדר MAIN_VIDEO בהגדרות שבתחתית הקובץ, הנגן מחליף את המסגרת הריקה -->
-    <p class="watch"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>צפו בסרטון של מתן ותמיר</p>
-    <div class="vid vidmain empty" id="main-video" data-draft-slot="הסרטון הראשי">
-      <p class="vidslot">כאן ייכנס הסרטון של מתן ותמיר<span>סרטון לרוחב, כדקה וחצי</span></p>
-    </div>
-
-    <!-- 3. איך זה עובד: ארבעה שלבים שקו מנוקד מחבר ביניהם, מהשארת הפרטים ועד הסוף -->
-    <section>
-      <h2>איך זה עובד בעצם?</h2>
-      <ol class="path">
-        <li><span class="step" aria-hidden="true">1</span><p>משאירים פרטים לשיחת התאמה</p></li>
-        <li><span class="step" aria-hidden="true">2</span><p>עולים לשיחת התאמה עם נציג מהצוות של מתן ותמיר, ובודקים שהתהליך באמת מתאים לך</p></li>
-        <li><span class="step" aria-hidden="true">3</span><p>מגיעים לתהליך ומיישמים את כל התוכן עם התמדה ותרגול</p></li>
-        <li><span class="step" aria-hidden="true">4</span><p>הופכים את המסחר לעסק, בלי לחץ ופחדים מיותרים</p></li>
-      </ol>
-    </section>
-
-    <!-- 4. שם, טלפון, כפתור. מתחת לכפתור שורת המקומות, כמו אצל תמיר -->
-    <div class="formbox" id="lead-top" data-leadbox data-form-name="ראשון, מתחת לסרטון">
-      <h2>מתחילים בשיחת התאמה.</h2>
-      <p class="intro">משאירים שם וטלפון, ואחד מהיועצים שלנו ייצור איתך קשר.</p>
-      <form class="leadform" novalidate>
-        <label class="f" for="top-name">שם מלא</label>
-        <input class="in" id="top-name" name="name" type="text" autocomplete="name" maxlength="80" required>
-        <label class="f" for="top-phone">טלפון</label>
-        <input class="in" id="top-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
-        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">לשריון שיחת התאמה</button>
-      </form>
-      <div class="err hide" role="alert">הפרטים לא נשמרו. נסו שוב, או <a class="wa-link" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונרשום אותך ידנית.</div>
-      <p class="scarce" data-after-start="מספר המקומות מוגבל">מחזור ינואר נפתח ב-<bdi>11.01</bdi> · מספר המקומות מוגבל</p>
-      <p class="fine">בלי תשלום ובלי התחייבות.</p>
-      <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
-    </div>
-
-    <!-- 5. למי זה מתאים, ולמי לא. מיד אחרי הטופס הראשון -->
-    <section>
-      <h2>למי זה מתאים?</h2>
-      <ul class="fit">
-        <li>לכל סוחר שלמד מסחר, שכבר סוחר כמה זמן.</li>
-        <li>לכל סוחר שסוחר כבר כמה זמן ולא מגיע לעקביות.</li>
-        <li>לכל הסוחרים ששורפים את התיקים שלהם.</li>
-        <li>לכל הסוחרים שאולי משכו כמה פעמים, אבל לא באמת מאמינים למשיכות שלהם.</li>
-        <li>לכל הסוחרים שחשבו לוותר אולי.</li>
-      </ul>
-      <h3>למי זה לא מתאים?</h3>
-      <ul class="fit no">
-        <li>זה לא מתאים לסוחרים שלא מיישמים.</li>
-        <li>זה לא מתאים למי שלא מאמין שהוא יכול להצליח בתחום הזה.</li>
-        <li>זה לא מתאים לסוחרים מהמרים.</li>
-      </ul>
-    </section>
-
-    <!-- 6. סיפורי הצלחה. כשמוגדרים STORY_VIDEOS בהגדרות, הסרטונים מחליפים את המסגרות הריקות -->
-    <section class="wide">
-      <span class="eyebrow">סיפורי הצלחה</span>
-      <h2 class="long">סוחרים שעבדו עם מתן ועם תמיר מספרים.</h2>
-      <div class="stories" id="stories" data-draft-slot="סרטוני סיפורי ההצלחה">
-        <div class="story empty"><p class="vidslot">כאן ייכנס סיפור הצלחה<span>סרטון לאורך</span></p></div>
-        <div class="story empty"><p class="vidslot">כאן ייכנס סיפור הצלחה<span>סרטון לאורך</span></p></div>
-        <div class="story empty"><p class="vidslot">כאן ייכנס סיפור הצלחה<span>סרטון לאורך</span></p></div>
+        <!-- 2. הסרטון. כשמוגדר MAIN_VIDEO בהגדרות שבתחתית הקובץ, הנגן מחליף את המסגרת הריקה -->
+        <p class="watch"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>צפו בסרטון של מתן ותמיר</p>
+        <div class="vid vidmain empty" id="main-video" data-draft-slot="הסרטון הראשי">
+          <p class="vidslot">כאן ייכנס הסרטון של מתן ותמיר<span>סרטון לרוחב, כדקה וחצי</span></p>
+        </div>
       </div>
-      <!-- עדויות של משתתפים מהכנס של 16.11, בשורה משלהן. מוצגות רק כשמוגדרים KENES_VIDEOS בהגדרות -->
-      <h3 class="hide" id="kenes-title">תלמידים מספרים</h3>
-      <div class="stories hide" id="kenes-stories"></div>
     </section>
 
-    <!-- 7. טופס חוזר -->
-    <div class="formbox" id="lead-middle" data-leadbox data-form-name="שני, אחרי סיפורי ההצלחה">
-      <h2>רוצה לבדוק אם זה מתאים לך?</h2>
-      <p class="intro">משאירים שם וטלפון, ואחד מהיועצים שלנו ייצור איתך קשר.</p>
-      <form class="leadform" novalidate>
-        <label class="f" for="middle-name">שם מלא</label>
-        <input class="in" id="middle-name" name="name" type="text" autocomplete="name" maxlength="80" required>
-        <label class="f" for="middle-phone">טלפון</label>
-        <input class="in" id="middle-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
-        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">לשריון שיחת התאמה</button>
-      </form>
-      <div class="err hide" role="alert">הפרטים לא נשמרו. נסו שוב, או <a class="wa-link" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונרשום אותך ידנית.</div>
-      <p class="scarce" data-after-start="מספר המקומות מוגבל">מחזור ינואר נפתח ב-<bdi>11.01</bdi> · מספר המקומות מוגבל</p>
-      <p class="fine">בלי תשלום ובלי התחייבות.</p>
-      <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
-    </div>
+    <!-- 3. איך זה עובד: ארבעה שלבים שקו מנוקד מחבר ביניהם. 4. הטופס הראשון: בנייד מתחת לשלבים, במחשב לצדם -->
+    <section class="band light afterhero" id="how">
+      <div class="wrap start">
+        <div class="rv">
+          <h2>איך זה עובד בעצם?</h2>
+          <ol class="path">
+            <li><span class="step" aria-hidden="true">1</span><p>משאירים פרטים לשיחת התאמה</p></li>
+            <li><span class="step" aria-hidden="true">2</span><p>עולים לשיחת התאמה עם נציג מהצוות של מתן ותמיר, ובודקים שהתהליך באמת מתאים לך</p></li>
+            <li><span class="step" aria-hidden="true">3</span><p>מגיעים לתהליך ומיישמים את כל התוכן עם התמדה ותרגול</p></li>
+            <li><span class="step" aria-hidden="true">4</span><p>הופכים את המסחר לעסק, בלי לחץ ופחדים מיותרים</p></li>
+          </ol>
+        </div>
+
+        <div class="formbox dark rv" id="lead-top" data-leadbox data-form-name="ראשון, מתחת לסרטון">
+          <h2>מתחילים בשיחת התאמה.</h2>
+          <p class="intro-line">משאירים שם וטלפון, ואחד מהיועצים שלנו ייצור איתך קשר.</p>
+          <form class="leadform" novalidate>
+            <label class="f" for="top-name">שם מלא</label>
+            <input class="in" id="top-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+            <label class="f" for="top-phone">טלפון</label>
+            <input class="in" id="top-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
+            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit">לשריון שיחת התאמה</button>
+          </form>
+          <div class="err hide" role="alert">הפרטים לא נשמרו. נסו שוב, או <a class="wa-link" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונרשום אותך ידנית.</div>
+          <p class="scarce" data-after-start="מספר המקומות מוגבל">מחזור ינואר נפתח ב-<bdi>11.01</bdi> · מספר המקומות מוגבל</p>
+          <p class="fine">בלי תשלום ובלי התחייבות.</p>
+          <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. למי זה מתאים, ולמי לא -->
+    <section class="band" id="fit">
+      <div class="fx" aria-hidden="true"><svg class="inf" viewBox="0 0 400 200"><path d="M200,100 C160,40 70,40 70,100 C70,160 160,160 200,100 C240,40 330,40 330,100 C330,160 240,160 200,100 Z"/></svg></div>
+      <div class="wrap fitgrid">
+        <div class="fitcard yes rv">
+          <h2>למי זה מתאים?</h2>
+          <ul class="fit">
+            <li>לכל סוחר שלמד מסחר, שכבר סוחר כמה זמן.</li>
+            <li>לכל סוחר שסוחר כבר כמה זמן ולא מגיע לעקביות.</li>
+            <li>לכל הסוחרים ששורפים את התיקים שלהם.</li>
+            <li>לכל הסוחרים שאולי משכו כמה פעמים, אבל לא באמת מאמינים למשיכות שלהם.</li>
+            <li>לכל הסוחרים שחשבו לוותר אולי.</li>
+          </ul>
+        </div>
+        <div class="fitcard rv">
+          <h3>למי זה לא מתאים?</h3>
+          <ul class="fit no">
+            <li>זה לא מתאים לסוחרים שלא מיישמים.</li>
+            <li>זה לא מתאים למי שלא מאמין שהוא יכול להצליח בתחום הזה.</li>
+            <li>זה לא מתאים לסוחרים מהמרים.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. סיפורי הצלחה. כשמוגדרים STORY_VIDEOS בהגדרות, הסרטונים מחליפים את המסגרות הריקות. 7. אחריהם טופס חוזר -->
+    <section class="band light white" id="stories-block">
+      <div class="wrap">
+        <div class="rv">
+          <span class="eyebrow">סיפורי הצלחה</span>
+          <h2 class="long">סוחרים שעבדו עם מתן ועם תמיר מספרים.</h2>
+        </div>
+        <div class="rail rv">
+          <button class="rail-btn prev" type="button" aria-label="לסרטונים הקודמים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="stories" id="stories" data-draft-slot="סרטוני סיפורי ההצלחה">
+            <div class="story empty"><p class="vidslot">כאן ייכנס סיפור הצלחה<span>סרטון לאורך</span></p></div>
+            <div class="story empty"><p class="vidslot">כאן ייכנס סיפור הצלחה<span>סרטון לאורך</span></p></div>
+            <div class="story empty"><p class="vidslot">כאן ייכנס סיפור הצלחה<span>סרטון לאורך</span></p></div>
+          </div>
+          <button class="rail-btn next" type="button" aria-label="לסרטונים הבאים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        </div>
+        <!-- עדויות של משתתפים מהכנס של 16.11, בפס משלהן. מוצגות רק כשמוגדרים KENES_VIDEOS בהגדרות -->
+        <h3 class="hide" id="kenes-title">תלמידים מספרים</h3>
+        <div class="rail">
+          <button class="rail-btn prev" type="button" aria-label="לסרטונים הקודמים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="stories hide" id="kenes-stories"></div>
+          <button class="rail-btn next" type="button" aria-label="לסרטונים הבאים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        </div>
+
+        <div class="formbox dark wide rv" id="lead-middle" data-leadbox data-form-name="שני, אחרי סיפורי ההצלחה">
+          <div class="fb-say">
+            <h2>רוצה לבדוק אם זה מתאים לך?</h2>
+            <p class="intro-line">משאירים שם וטלפון, ואחד מהיועצים שלנו ייצור איתך קשר.</p>
+          </div>
+          <div class="fb-do">
+            <form class="leadform" novalidate>
+              <label class="f" for="middle-name">שם מלא</label>
+              <input class="in" id="middle-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+              <label class="f" for="middle-phone">טלפון</label>
+              <input class="in" id="middle-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
+              <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="btn" type="submit">לשריון שיחת התאמה</button>
+            </form>
+            <div class="err hide" role="alert">הפרטים לא נשמרו. נסו שוב, או <a class="wa-link" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונרשום אותך ידנית.</div>
+            <p class="scarce" data-after-start="מספר המקומות מוגבל">מחזור ינואר נפתח ב-<bdi>11.01</bdi> · מספר המקומות מוגבל</p>
+            <p class="fine">בלי תשלום ובלי התחייבות.</p>
+            <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 8. מה הקמנו -->
-    <section>
-      <span class="eyebrow">מה הקמנו</span>
-      <h2 class="long">ראש בלי מבנה זה כאוס. מבנה בלי ראש זו תוכנית שאף אחד לא מבצע.</h2>
-      <p class="body">כל אחד מאיתנו עבד על חצי אחד של הבעיה. אז חיברנו את שני החצאים למסלול אחד: <b>«סיפור הצלחה»</b>.</p>
-      <p class="body">סדנאות פנים מול פנים, בחדר אחד, עם שנינו ועם קבוצה של סוחרים שעוברים את זה איתך.</p>
-      <img class="shot" src="img/hall-hands.jpg" alt="מתן על הבמה מול אולם מלא, והקהל מרים ידיים" width="1600" height="1000" loading="lazy">
-      <p class="cap">הכנס של מתן ותמיר, <bdi>16.11</bdi>, תל אביב.</p>
-      <a class="cta" href="#lead-top" data-to-form>לשריון שיחת התאמה</a>
-    </section>
-
-    <!-- 9. מי אני: מתן. אצל תמיר זה הבלוק "למקרה שעדיין לא הכרנו" -->
-    <section>
-      <span class="eyebrow">מי אני</span>
-      <article class="person">
-        <img src="img/matan.jpg" alt="מתן משיח על הבמה בכנס" width="800" height="1000" loading="lazy">
-        <div>
-          <h2>מתן משיח</h2>
-          <span class="role">סוחר יומי</span>
-          <p>כבר יותר מ-4 שנים אני מלמד סוחרים ישראלים לנהל את המסחר כמו עסק: מספרים, ניהול סיכונים, תוכנית.</p>
+    <section class="band" id="about">
+      <div class="wrap built">
+        <div class="built-txt rv">
+          <span class="eyebrow">מה הקמנו</span>
+          <h2 class="long">ראש בלי מבנה זה כאוס. מבנה בלי ראש זו תוכנית שאף אחד לא מבצע.</h2>
+          <p class="body">כל אחד מאיתנו עבד על חצי אחד של הבעיה. אז חיברנו את שני החצאים למסלול אחד: <b>«סיפור הצלחה»</b>.</p>
+          <p class="body">סדנאות פנים מול פנים, בחדר אחד, עם שנינו ועם קבוצה של סוחרים שעוברים את זה איתך.</p>
         </div>
-      </article>
+        <figure class="built-pic rv">
+          <img class="shot" src="img/hall-hands.jpg" alt="מתן על הבמה מול אולם מלא, והקהל מרים ידיים" width="1600" height="1000" loading="lazy">
+          <figcaption class="cap">הכנס של מתן ותמיר, <bdi>16.11</bdi>, תל אביב.</figcaption>
+        </figure>
+        <a class="cta" href="#lead-top" data-to-form>לשריון שיחת התאמה</a>
+      </div>
     </section>
 
-    <!-- 10. מי אני: תמיר -->
-    <section>
-      <span class="eyebrow">מי אני</span>
-      <article class="person">
-        <img src="img/tamir.jpg" alt="תמיר דמרי על הבמה בכנס" width="800" height="1000" loading="lazy">
-        <div>
-          <h2>תמיר דמרי</h2>
-          <span class="role">מאמן מנטלי לסוחרים</span>
-          <p>התחלתי לסחור לקראת השחרור מהצבא. ככל שלמדתי יותר, ירד לי הביטחון. הבנתי שהבעיה שלי לא הייתה טכנית, אלא מנטלית. מאז ליוויתי יותר מ-130 סוחרים אחד על אחד.</p>
+    <!-- 9. מי אני: מתן. 10. מי אני: תמיר -->
+    <section class="band light">
+      <div class="wrap">
+        <div class="people">
+          <div class="who rv">
+            <span class="eyebrow">מי אני</span>
+            <article class="person">
+              <img src="img/matan.jpg" alt="מתן משיח על הבמה בכנס" width="800" height="1000" loading="lazy">
+              <div>
+                <h2>מתן משיח</h2>
+                <span class="role">סוחר יומי</span>
+                <p>כבר יותר מ-4 שנים אני מלמד סוחרים ישראלים לנהל את המסחר כמו עסק: מספרים, ניהול סיכונים, תוכנית.</p>
+              </div>
+            </article>
+          </div>
+          <div class="who rv">
+            <span class="eyebrow">מי אני</span>
+            <article class="person">
+              <img src="img/tamir.jpg" alt="תמיר דמרי על הבמה בכנס" width="800" height="1000" loading="lazy">
+              <div>
+                <h2>תמיר דמרי</h2>
+                <span class="role">מאמן מנטלי לסוחרים</span>
+                <p>התחלתי לסחור לקראת השחרור מהצבא. ככל שלמדתי יותר, ירד לי הביטחון. הבנתי שהבעיה שלי לא הייתה טכנית, אלא מנטלית. מאז ליוויתי יותר מ-130 סוחרים אחד על אחד.</p>
+              </div>
+            </article>
+          </div>
         </div>
-      </article>
-      <a class="cta" href="#lead-top" data-to-form>לשריון שיחת התאמה</a>
+        <a class="cta" href="#lead-top" data-to-form>לשריון שיחת התאמה</a>
+      </div>
     </section>
 
-    <!-- 11. שאלות ותשובות, כמו "אתם שואלים, אני עונה" אצל תמיר. התשובות חוזרות רק על מה שכבר כתוב בדף -->
-    <section class="faq">
-      <span class="eyebrow">שאלות ותשובות</span>
-      <h2 class="long">אתם שואלים, אנחנו עונים.</h2>
-      <details>
-        <summary>מה זו שיחת התאמה?</summary>
-        <p>שיחת טלפון עם אחד מהיועצים שלנו. בודקים יחד אם המסלול מתאים לך. בלי תשלום ובלי התחייבות.</p>
-      </details>
-      <details>
-        <summary>צריך ניסיון במסחר?</summary>
-        <p>כן, כדאי שיהיה ניסיון בסיסי במסחר, על בסיס ניתוח גרף ולקיחת עסקאות בפועל.</p>
-      </details>
-      <details>
-        <summary>מתי מתחילים?</summary>
-        <p data-after-start="מספר המקומות מוגבל, ולכן מתחילים בהשארת פרטים.">מחזור ינואר נפתח ב-<bdi>11.01</bdi>. מספר המקומות מוגבל.</p>
-      </details>
+    <!-- 11. שאלות ותשובות. התשובות חוזרות רק על מה שכבר כתוב בדף -->
+    <section class="band light white faq" id="faq">
+      <div class="wrap narrow rv">
+        <span class="eyebrow">שאלות ותשובות</span>
+        <h2 class="long">אתם שואלים, אנחנו עונים.</h2>
+        <details>
+          <summary>מה זו שיחת התאמה?</summary>
+          <p>שיחת טלפון עם אחד מהיועצים שלנו. בודקים יחד אם המסלול מתאים לך. בלי תשלום ובלי התחייבות.</p>
+        </details>
+        <details>
+          <summary>צריך ניסיון במסחר?</summary>
+          <p>כן, כדאי שיהיה ניסיון בסיסי במסחר, על בסיס ניתוח גרף ולקיחת עסקאות בפועל.</p>
+        </details>
+        <details>
+          <summary>מתי מתחילים?</summary>
+          <p data-after-start="מספר המקומות מוגבל, ולכן מתחילים בהשארת פרטים.">מחזור ינואר נפתח ב-<bdi>11.01</bdi>. מספר המקומות מוגבל.</p>
+        </details>
+      </div>
     </section>
 
-    <!-- 12. טופס אחרון -->
-    <div class="formbox" id="lead-bottom" data-leadbox data-form-name="שלישי, בסוף הדף">
-      <h2 data-after-start="מספר המקומות מוגבל.">המחזור נפתח ב-<bdi>11.01</bdi>. מספר המקומות מוגבל.</h2>
-      <form class="leadform" novalidate>
-        <label class="f" for="bottom-name">שם מלא</label>
-        <input class="in" id="bottom-name" name="name" type="text" autocomplete="name" maxlength="80" required>
-        <label class="f" for="bottom-phone">טלפון</label>
-        <input class="in" id="bottom-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
-        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">לשריון שיחת התאמה</button>
-      </form>
-      <div class="err hide" role="alert">הפרטים לא נשמרו. נסו שוב, או <a class="wa-link" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונרשום אותך ידנית.</div>
-      <p class="fine">בלי תשלום ובלי התחייבות.</p>
-      <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
-    </div>
-
-    <footer>
-      <div class="sig">מתן <span>ותמיר</span></div>
-      <p class="contact">יש לכם שאלות? מוזמנים לפנות אלינו בוואטסאפ<br><a class="tel" href="https://wa.me/972547667172" dir="ltr" aria-label="שליחת הודעה בוואטסאפ למספר 054-766-7172">054-766-7172</a></p>
-      <p class="legal">מסחר כרוך בסיכון. אין באמור המלצת השקעה או הבטחה לרווח.</p>
-    </footer>
+    <!-- 12. טופס אחרון, על רקע המבט מהבמה אל האולם -->
+    <section class="band final">
+      <div class="wrap">
+        <div class="formbox dark alone rv" id="lead-bottom" data-leadbox data-form-name="שלישי, בסוף הדף">
+          <h2 data-after-start="מספר המקומות מוגבל.">המחזור נפתח ב-<bdi>11.01</bdi>. מספר המקומות מוגבל.</h2>
+          <form class="leadform" novalidate>
+            <label class="f" for="bottom-name">שם מלא</label>
+            <input class="in" id="bottom-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+            <label class="f" for="bottom-phone">טלפון</label>
+            <input class="in" id="bottom-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required>
+            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit">לשריון שיחת התאמה</button>
+          </form>
+          <div class="err hide" role="alert">הפרטים לא נשמרו. נסו שוב, או <a class="wa-link" href="https://wa.me/972547667172">כתבו לנו בוואטסאפ</a> ונרשום אותך ידנית.</div>
+          <p class="fine">בלי תשלום ובלי התחייבות.</p>
+          <p class="consent">השארת הפרטים היא אישור לכך שנחזור אליך בטלפון ובוואטסאפ. <a href="../privacy.html">מדיניות פרטיות</a></p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- ================= מסך 2: השאלון, מיד אחרי שהפרטים נשמרו ================= -->
   <div id="view-quiz" class="hide">
-    <header>
-      <img class="logo sm" src="logo.png" alt="סיפור הצלחה" width="2080" height="368">
-    </header>
-    <div class="hero">
-      <p class="pre">עוד שלב אחד</p>
-      <h1 tabindex="-1" data-view-title>הפרטים נשמרו. <span class="hl">עוד דקה אחת.</span></h1>
-      <p class="lead">חמש שאלות קצרות, כדי ששיחת ההתאמה תתחיל מהמקום שבו אתה נמצא היום.</p>
-      <p class="paren">אחרי השאלון מחכה לך סרטון מאיתנו.</p>
-    </div>
+    <section class="band inner">
+      <div class="wrap narrow">
+        <div class="intro">
+          <p class="pre">עוד שלב אחד</p>
+          <h1 tabindex="-1" data-view-title>הפרטים נשמרו. <span class="hl">עוד דקה אחת.</span></h1>
+          <p class="lead">חמש שאלות קצרות, כדי ששיחת ההתאמה תתחיל מהמקום שבו אתה נמצא היום.</p>
+          <p class="paren">אחרי השאלון מחכה לך סרטון מאיתנו.</p>
+        </div>
 
-    <div class="formbox quizwrap">
-      <form id="quiz-form" novalidate>
-        <fieldset class="quiz-q" data-question>
-          <legend>כמה זמן אתה סוחר?</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="q1" value="פחות מחצי שנה"><span>פחות מחצי שנה</span></label>
-            <label class="opt"><input type="radio" name="q1" value="חצי שנה עד שנה"><span>חצי שנה עד שנה</span></label>
-            <label class="opt"><input type="radio" name="q1" value="שנה עד 3 שנים"><span>שנה עד 3 שנים</span></label>
-            <label class="opt"><input type="radio" name="q1" value="יותר מ-3 שנים"><span>יותר מ-3 שנים</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="quiz-q" data-question>
-          <legend>יש לך תוכנית מסחר כתובה?</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="q2" value="אין לי"><span>אין לי</span></label>
-            <label class="opt"><input type="radio" name="q2" value="יש, ואני לא עובד לפיה"><span>יש, ואני לא עובד לפיה</span></label>
-            <label class="opt"><input type="radio" name="q2" value="יש, ואני עובד לפיה רוב הזמן"><span>יש, ואני עובד לפיה רוב הזמן</span></label>
-            <label class="opt"><input type="radio" name="q2" value="יש, ואני עובד לפיה"><span>יש, ואני עובד לפיה</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="quiz-q" data-question>
-          <legend>אתה מתעד את העסקאות שלך?</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="q3" value="כמעט לא"><span>כמעט לא</span></label>
-            <label class="opt"><input type="radio" name="q3" value="כשנוח לי"><span>כשנוח לי</span></label>
-            <label class="opt"><input type="radio" name="q3" value="רוב הזמן"><span>רוב הזמן</span></label>
-            <label class="opt"><input type="radio" name="q3" value="כל עסקה"><span>כל עסקה</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="quiz-q" data-question>
-          <legend>מה קורה אחרי רצף הפסדים?</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="q4" value="מגדיל סיכון כדי להחזיר"><span>מגדיל סיכון כדי להחזיר</span></label>
-            <label class="opt"><input type="radio" name="q4" value="נכנס לעסקאות שלא בתוכנית"><span>נכנס לעסקאות שלא בתוכנית</span></label>
-            <label class="opt"><input type="radio" name="q4" value="מפסיק לסחור לכמה ימים"><span>מפסיק לסחור לכמה ימים</span></label>
-            <label class="opt"><input type="radio" name="q4" value="ממשיך לפי התוכנית"><span>ממשיך לפי התוכנית</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="quiz-q" data-question>
-          <legend><label for="quiz-open">מה הכי עוצר אותך היום במסחר?</label></legend>
-          <textarea class="in" id="quiz-open" name="q5" maxlength="400" placeholder="במילים שלך"></textarea>
-        </fieldset>
-        <button class="btn" type="submit">שליחת התשובות</button>
-      </form>
-      <div class="err hide" id="quiz-error" role="alert">התשובות לא נשמרו. אפשר לנסות שוב, או לדלג. הפרטים שלך כבר אצלנו.</div>
-      <button class="skip" id="quiz-skip" type="button">לדלג על השאלון</button>
-    </div>
+        <div class="formbox dark quizwrap">
+          <form id="quiz-form" novalidate>
+            <fieldset class="quiz-q" data-question>
+              <legend>כמה זמן אתה סוחר?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q1" value="פחות מחצי שנה"><span>פחות מחצי שנה</span></label>
+                <label class="opt"><input type="radio" name="q1" value="חצי שנה עד שנה"><span>חצי שנה עד שנה</span></label>
+                <label class="opt"><input type="radio" name="q1" value="שנה עד 3 שנים"><span>שנה עד 3 שנים</span></label>
+                <label class="opt"><input type="radio" name="q1" value="יותר מ-3 שנים"><span>יותר מ-3 שנים</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-q" data-question>
+              <legend>יש לך תוכנית מסחר כתובה?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q2" value="אין לי"><span>אין לי</span></label>
+                <label class="opt"><input type="radio" name="q2" value="יש, ואני לא עובד לפיה"><span>יש, ואני לא עובד לפיה</span></label>
+                <label class="opt"><input type="radio" name="q2" value="יש, ואני עובד לפיה רוב הזמן"><span>יש, ואני עובד לפיה רוב הזמן</span></label>
+                <label class="opt"><input type="radio" name="q2" value="יש, ואני עובד לפיה"><span>יש, ואני עובד לפיה</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-q" data-question>
+              <legend>אתה מתעד את העסקאות שלך?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q3" value="כמעט לא"><span>כמעט לא</span></label>
+                <label class="opt"><input type="radio" name="q3" value="כשנוח לי"><span>כשנוח לי</span></label>
+                <label class="opt"><input type="radio" name="q3" value="רוב הזמן"><span>רוב הזמן</span></label>
+                <label class="opt"><input type="radio" name="q3" value="כל עסקה"><span>כל עסקה</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-q" data-question>
+              <legend>מה קורה אחרי רצף הפסדים?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q4" value="מגדיל סיכון כדי להחזיר"><span>מגדיל סיכון כדי להחזיר</span></label>
+                <label class="opt"><input type="radio" name="q4" value="נכנס לעסקאות שלא בתוכנית"><span>נכנס לעסקאות שלא בתוכנית</span></label>
+                <label class="opt"><input type="radio" name="q4" value="מפסיק לסחור לכמה ימים"><span>מפסיק לסחור לכמה ימים</span></label>
+                <label class="opt"><input type="radio" name="q4" value="ממשיך לפי התוכנית"><span>ממשיך לפי התוכנית</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-q" data-question>
+              <legend id="quiz-open-label">מה הכי עוצר אותך היום במסחר?</legend>
+              <textarea class="in" id="quiz-open" name="q5" aria-labelledby="quiz-open-label" maxlength="400" placeholder="במילים שלך"></textarea>
+            </fieldset>
+            <button class="btn" type="submit">שליחת התשובות</button>
+          </form>
+          <div class="err hide" id="quiz-error" role="alert">התשובות לא נשמרו. אפשר לנסות שוב, או לדלג. הפרטים שלך כבר אצלנו.</div>
+          <button class="skip" id="quiz-skip" type="button">לדלג על השאלון</button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- ================= מסך 3: תודה, עם הסרטון ================= -->
   <div id="view-thanks" class="hide">
-    <header>
-      <img class="logo sm" src="logo.png" alt="סיפור הצלחה" width="2080" height="368">
-    </header>
-    <div class="hero">
-      <h1 class="ok" tabindex="-1" data-view-title role="status">נכנסת <span>לרשימה.</span></h1>
-      <p class="lead" id="done-text">אחד מהיועצים שלנו ייצור איתך קשר לשיחת התאמה. עד השיחה, שעה וחמישים על מנטליות במסחר:</p>
-    </div>
-    <div class="vid vidmain" id="done-video"></div>
-    <p class="vidcap" id="done-cap">מתן מארח את תמיר בפודקאסט.</p>
+    <section class="band inner">
+      <div class="wrap">
+        <div class="intro">
+          <h1 class="ok" tabindex="-1" data-view-title role="status">נכנסת <span>לרשימה.</span></h1>
+          <p class="lead" id="done-text">אחד מהיועצים שלנו ייצור איתך קשר לשיחת התאמה. עד השיחה, שעה וחמישים על מנטליות במסחר:</p>
+        </div>
+        <div class="vid vidmain" id="done-video"></div>
+        <p class="vidcap" id="done-cap">מתן מארח את תמיר בפודקאסט.</p>
 
-    <section class="wide hide" id="more-block">
-      <h2 class="long">רוצה לראות עוד?</h2>
-      <div class="more" id="more-videos"></div>
+        <div class="moreblock hide" id="more-block">
+          <h2 class="long">רוצה לראות עוד?</h2>
+          <div class="more" id="more-videos"></div>
+        </div>
+      </div>
     </section>
-
-    <footer>
-      <div class="sig">מתן <span>ותמיר</span></div>
-      <p class="contact">יש לכם שאלות? מוזמנים לפנות אלינו בוואטסאפ<br><a class="tel" href="https://wa.me/972547667172" dir="ltr" aria-label="שליחת הודעה בוואטסאפ למספר 054-766-7172">054-766-7172</a></p>
-      <p class="legal">מסחר כרוך בסיכון. אין באמור המלצת השקעה או הבטחה לרווח.</p>
-    </footer>
   </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">מתן <span>ותמיר</span></div>
+    <p class="contact">יש לכם שאלות? מוזמנים לפנות אלינו בוואטסאפ<br><a class="tel" href="https://wa.me/972547667172" dir="ltr" aria-label="שליחת הודעה בוואטסאפ למספר 054-766-7172">054-766-7172</a></p>
+    <p class="legal">מסחר כרוך בסיכון. אין באמור המלצת השקעה או הבטחה לרווח. · <a href="../privacy.html">מדיניות פרטיות</a></p>
+  </div>
+</footer>
+
+<script>
+// בלוקים נכנסים בעדינות כשמגיעים אליהם בגלילה. דפדפן שלא תומך בזה פשוט מציג הכול
+(function(){
+  if (!('IntersectionObserver' in window)) { document.documentElement.classList.remove('js'); return; }
+  var seen = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('shown');
+      seen.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  Array.prototype.forEach.call(document.querySelectorAll('.rv'), function(block){ seen.observe(block); });
+})();
+</script>
 
 <script>
 (function(){
@@ -522,6 +700,8 @@ fbq('init','3092602027607133');fbq('track','PageView');
   var YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{6,20}$/;
   var VIMEO_ID_PATTERN   = /^vimeo:(\d{6,12})$/;
   var VIEWS = ['view-landing', 'view-quiz', 'view-thanks'];
+  var RAIL_STEP = 0.8;    // כמה מרוחב הפס מגלגל כפתור אחד
+  var RAIL_EDGE_PX = 4;   // מרחק מהקצה שבו הפס נחשב בקצה
 
   var byId = function(id){ return document.getElementById(id); };
   var all = function(selector){ return Array.prototype.slice.call(document.querySelectorAll(selector)); };
@@ -584,6 +764,24 @@ fbq('init','3092602027607133');fbq('track','PageView');
     mountStories(kenesStories, KENES_VIDEOS, 'עדות מהכנס');
   }
 
+  // פסי הסרטונים: במחשב שני כפתורים מגלגלים את הפס. פס בלי סרטונים לא מוצג
+  all('.rail').forEach(function(rail){
+    var row = rail.querySelector('.stories');
+    var prev = rail.querySelector('.rail-btn.prev'), next = rail.querySelector('.rail-btn.next');
+    if (row.classList.contains('hide')) { rail.classList.add('hide'); return; }
+    function syncButtons(){
+      var travelled = Math.abs(row.scrollLeft);
+      prev.disabled = travelled < RAIL_EDGE_PX;
+      next.disabled = travelled + row.clientWidth >= row.scrollWidth - RAIL_EDGE_PX;
+    }
+    // הדף מימין לשמאל: הסרטונים הבאים נמצאים משמאל
+    prev.addEventListener('click', function(){ row.scrollBy({ left: row.clientWidth * RAIL_STEP, behavior: 'smooth' }); });
+    next.addEventListener('click', function(){ row.scrollBy({ left: -row.clientWidth * RAIL_STEP, behavior: 'smooth' }); });
+    row.addEventListener('scroll', syncButtons, { passive: true });
+    window.addEventListener('resize', syncButtons);
+    syncButtons();
+  });
+
   // כל עוד חסר נכס, פס צהוב בראש הדף אומר מה חסר, ומנועי חיפוש מתבקשים לא להציג את הדף
   var missing = all('[data-draft-slot]').map(function(slot){ return slot.getAttribute('data-draft-slot'); });
   if (missing.length) {
@@ -625,7 +823,8 @@ fbq('init','3092602027607133');fbq('track','PageView');
   // מעבר בין שלושת המסכים: רק אחד מוצג, והדף חוזר לראשו
   function showView(viewId){
     VIEWS.forEach(function(id){ byId(id).classList.toggle('hide', id !== viewId); });
-    window.scrollTo(0, 0);
+    document.body.setAttribute('data-view', viewId.replace('view-', ''));
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); // מסך חדש נפתח מהראש שלו, בלי גלילה איטית
     var title = byId(viewId).querySelector('[data-view-title]');
     if (title) title.focus({ preventScroll: true });
   }
